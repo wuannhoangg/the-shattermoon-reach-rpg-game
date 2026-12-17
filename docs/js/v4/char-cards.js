@@ -126,7 +126,7 @@
     const motion = reducedMotion() ? ' is-reduced' : '';
     return `<section class="vtn-card-stage rank-${rankClass(card.rank)}${granting ? ' is-granting' : ''}${motion}" data-vtn-card-stage role="dialog" aria-modal="true" aria-labelledby="vtn-card-name">
       <div class="vtn-card-plate">
-        <div class="vtn-card-topline"><span>HỒ SƠ GIÁM ĐỊNH</span><span>VỰC TÀN NGUYỆT</span></div>
+        <div class="vtn-card-topline"><span>HỒ SƠ GIÁM ĐỊNH</span><span>TÀN NGUYỆT</span></div>
         <div class="vtn-card-grid">
           <div class="vtn-card-portrait-panel">
             <div class="vtn-card-portrait">${portraitMarkup(card)}</div>

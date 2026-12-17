@@ -1,0 +1,192 @@
+/* Phone UI: modals, codex, party, hero, bag, settings, saves (body.phone only) */
+
+/* ---------- modal sheet foundation ---------- */
+body.phone:not(.title-mode):not([data-screen="battle"]) #overlay { overflow: hidden !important; }
+body.phone:not(.title-mode):not([data-screen="battle"]) #overlay .modal { min-width: 0; min-height: 0; overflow: hidden; }
+body.phone:not(.title-mode):not([data-screen="battle"]) #overlay .modal-head > div { min-width: 0; overflow: hidden; }
+body.phone:not(.title-mode):not([data-screen="battle"]) #overlay .modal-head h2 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.phone:not(.title-mode):not([data-screen="battle"]) #overlay #content { min-width: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+body.phone:not(.title-mode):not([data-screen="battle"]) #overlay #content > * { max-width: 100%; min-width: 0; }
+body.phone:not(.title-mode):not([data-screen="battle"]) #overlay #content input,
+body.phone:not(.title-mode):not([data-screen="battle"]) #overlay #content select,
+body.phone:not(.title-mode):not([data-screen="battle"]) #overlay #content textarea { max-width: 100%; min-width: 0; }
+body.phone:not(.title-mode):not([data-screen="battle"]) #overlay #content img,
+body.phone:not(.title-mode):not([data-screen="battle"]) #overlay #content canvas { max-width: 100%; }
+
+/* Text and controls need room to wrap instead of widening the sheet. */
+body.phone #content h1,
+body.phone #content h2,
+body.phone #content h3,
+body.phone #content p,
+body.phone #content li,
+body.phone #content strong,
+body.phone #content span { overflow-wrap: anywhere; }
+body.phone #content button,
+body.phone #content .button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+body.phone #content .row { display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--phone-gap-2); min-width: 0; }
+body.phone #content .row > button,
+body.phone #content .row > .button { flex: 1 1 160px; min-width: 0; }
+body.phone #content .toolbar,
+body.phone #content .storage-toolbar,
+body.phone #content .admin-toolbar { display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--phone-gap-2); min-width: 0; }
+body.phone #content .toolbar > input,
+body.phone #content .toolbar > select,
+body.phone #content .storage-toolbar > input,
+body.phone #content .storage-toolbar > select,
+body.phone #content .admin-toolbar > input,
+body.phone #content .admin-toolbar > select { flex: 1 1 170px; width: auto; }
+
+/* ---------- common card layouts ---------- */
+body.phone #content .grid,
+body.phone #content .storage-grid,
+body.phone #content .admin-grid,
+body.phone #content .codex-grid { min-width: 0; }
+body.phone #content .grid > .card,
+body.phone #content .storage-grid > .card,
+body.phone #content .admin-grid > .card,
+body.phone #content .codex-grid > .card { min-width: 0; max-width: 100%; }
+body.phone #content .card h3 { overflow-wrap: anywhere; }
+body.phone #content .card .row { margin-top: var(--phone-gap-2); }
+body.phone #content .card canvas { display: block; width: min(100%, 144px); height: auto; margin-inline: auto; image-rendering: pixelated; }
+body.phone #content .card img,
+body.phone #content .card .item-icon,
+body.phone #content .card .item-slot,
+body.phone #content .card .equipment-slot { object-fit: contain; image-rendering: pixelated; }
+body.phone #content .type-row,
+body.phone #content .tag-row,
+body.phone #content .codex-chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--phone-gap-1); min-width: 0; }
+
+/* ---------- journal, tutorial and long-form panels ---------- */
+body.phone #content .intro { min-width: 0; }
+body.phone #content .tutorial { min-width: 0; }
+body.phone #content .tutorial .tut-steps { display: flex; flex-wrap: wrap; gap: var(--phone-gap-1); }
+body.phone #content .tutorial .tut-steps button { flex: 0 0 var(--phone-hit); width: var(--phone-hit); min-width: var(--phone-hit); padding: 0; }
+body.phone #content .tutorial .tut-page { min-width: 0; }
+body.phone #content .tutorial .tut-actions { display: flex; flex-wrap: wrap; gap: var(--phone-gap-2); }
+body.phone #content .tutorial .tut-actions button { flex: 1 1 150px; min-width: 0; }
+body.phone #content .coach-menu { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--phone-gap-2); }
+body.phone #content .coach-chapter { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--phone-gap-2); }
+body.phone #content .coach-chapter > div { flex: 1 1 180px; min-width: 0; }
+body.phone #content .coach-chapter > button { flex: 0 1 150px; }
+
+/* ---------- bestiary / peoples / relic codex ---------- */
+body.phone #content #dex-grid,
+body.phone #content .modal .grid:has(.race-card) { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--phone-gap-2); }
+body.phone #content #dex-grid .card,
+body.phone #content .race-card { display: flex; flex-direction: column; align-items: stretch; min-width: 0; gap: var(--phone-gap-1); }
+body.phone #content #dex-grid .card canvas,
+body.phone #content .race-card canvas { align-self: center; width: min(100%, 128px); height: auto; }
+body.phone #content #dex-grid .card > button,
+body.phone #content .race-card > button { width: 100%; margin-top: auto; }
+body.phone #content .codex-tabs { display: flex; flex-wrap: wrap; gap: var(--phone-gap-1); min-width: 0; }
+body.phone #content .codex-tabs button { flex: 1 1 130px; min-width: 0; }
+body.phone #content .codex-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--phone-gap-2); }
+body.phone #content .codex-card { display: grid !important; grid-template-columns: 48px minmax(0, 1fr); gap: var(--phone-gap-2); align-items: start; text-align: left; }
+body.phone #content .codex-card .item-slot { width: 48px; height: 48px; }
+body.phone #content .codex-card .item-slot img,
+body.phone #content .codex-card .codex-big img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+body.phone #content .codex-detail { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--phone-gap-3); }
+body.phone #content .codex-hero { display: grid; justify-items: center; min-width: 0; text-align: center; }
+body.phone #content .codex-big { width: 96px; height: 96px; }
+body.phone #content .codex-list { padding-left: 20px; }
+
+/* ---------- party / storage / album ---------- */
+body.phone #content .storage-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--phone-gap-2); }
+body.phone #content .storage-grid .card { padding: var(--phone-gap-2); }
+body.phone #content .storage-grid .card canvas { width: min(100%, 112px); height: auto; }
+body.phone #content .storage-grid .card .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body.phone #content .storage-grid .card .row > button { min-width: 0; width: 100%; }
+body.phone #content .party-portrait.party-slot { display: grid; place-items: center; width: min(100%, 144px); min-width: 0; height: auto; min-height: 0; aspect-ratio: 1; margin-inline: auto; padding: var(--phone-gap-1); overflow: hidden; }
+body.phone #content .party-portrait.party-slot canvas { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+body.phone #content .collectible > canvas { width: min(100%, 144px); height: auto; margin-inline: auto; }
+body.phone #content .collectible .party-slot canvas { max-width: 100%; }
+body.phone #content .item-card,
+body.phone #content .equipment-card { display: flex; align-items: flex-start; gap: var(--phone-gap-2); min-width: 0; }
+body.phone #content .item-card > .item-slot,
+body.phone #content .equipment-card > .equipment-slot { flex: 0 0 40px; width: 40px; height: 40px; }
+body.phone #content .item-card .item-copy,
+body.phone #content .equipment-card .equipment-copy { flex: 1 1 auto; min-width: 0; }
+body.phone #content .item-card .item-copy > button,
+body.phone #content .equipment-card .equipment-copy > button { width: 100%; margin-top: var(--phone-gap-1); }
+
+/* ---------- character and loadout ---------- */
+body.phone #content .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--phone-gap-1); min-width: 0; }
+body.phone #content .stat { min-width: 0; }
+body.phone #content .stat button { min-width: 44px; padding-inline: var(--phone-gap-1); }
+body.phone #content .hero-radar-layout,
+body.phone #content .monster-radar-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--phone-gap-2); min-width: 0; }
+body.phone #content .stat-radar { max-width: 100%; overflow: hidden; }
+body.phone #content .loadout-members { display: flex; flex-wrap: wrap; gap: var(--phone-gap-1); }
+body.phone #content .loadout-members > button { flex: 1 1 140px; min-width: 0; }
+body.phone #content .loadout-slots,
+body.phone #content .loadout-slot-grid,
+body.phone #content .loadout-replace-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--phone-gap-2); }
+body.phone #content .loadout-slot,
+body.phone #content .loadout-slot-card,
+body.phone #content .loadout-learned-card { min-width: 0; overflow-wrap: anywhere; }
+body.phone #content .loadout-learned-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--phone-gap-2); }
+
+/* ---------- atlas and admin ---------- */
+body.phone #content .atlas-tabs { display: flex; flex-wrap: wrap; gap: var(--phone-gap-1); }
+body.phone #content .atlas-tabs button { flex: 1 1 140px; min-width: 0; }
+body.phone #content .atlas-heading { display: flex; flex-wrap: wrap; gap: var(--phone-gap-2); min-width: 0; }
+body.phone #content .atlas-heading > div { flex: 1 1 220px; min-width: 0; }
+body.phone #content .atlas-canvas-wrap { width: 100%; min-width: 0; overflow: hidden; }
+body.phone #content .atlas-canvas { display: block; width: 100%; height: auto; max-width: 100%; image-rendering: auto; }
+body.phone #content .atlas-legend { display: flex; flex-wrap: wrap; gap: var(--phone-gap-1); }
+body.phone #content .species-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--phone-gap-1); }
+body.phone #content .species-card { min-width: 0; overflow: hidden; }
+body.phone #content .species-card canvas { width: min(100%, 64px); height: auto; margin-inline: auto; image-rendering: pixelated; }
+body.phone #content .admin-grid,
+body.phone #content .admin-items-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--phone-gap-2); }
+body.phone #content .admin-toolbar label { flex: 1 1 170px; min-width: 0; }
+body.phone #content .admin-toolbar button { flex: 1 1 150px; min-width: 0; }
+
+/* ---------- settings and save forms ---------- */
+body.phone #content .settings-form { display: grid; gap: var(--phone-gap-2); min-width: 0; }
+body.phone #content .settings-form label,
+body.phone #content .set-keys label { display: grid; gap: var(--phone-gap-1); min-width: 0; }
+body.phone #content .settings-form input:not([type="checkbox"]),
+body.phone #content .settings-form select,
+body.phone #content .set-keys input { width: 100%; min-width: 0; }
+body.phone #content .settings-form input[type="range"] { width: 100%; min-width: 0; }
+body.phone #content .set-keys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--phone-gap-2); }
+body.phone #content #import-file { max-width: 100%; min-width: 0; }
+
+/* Portrait: a single readable column avoids narrow cards and horizontal drift. */
+@media (orientation: portrait) {
+  body.phone #content { padding-left: max(var(--phone-gap-2), var(--safe-l)); padding-right: max(var(--phone-gap-2), var(--safe-r)); }
+  body.phone #content .grid,
+  body.phone #content #dex-grid,
+  body.phone #content .modal .grid:has(.race-card),
+  body.phone #content .codex-grid,
+  body.phone #content .storage-grid,
+  body.phone #content .admin-grid,
+  body.phone #content .admin-items-grid { grid-template-columns: minmax(0, 1fr); }
+  body.phone #content .split { display: flex; flex-direction: column; gap: var(--phone-gap-3); min-width: 0; }
+  body.phone #content .split > * { min-width: 0; max-width: 100%; }
+  body.phone #content .creation-layout { min-width: 0; }
+  body.phone #content .creation-layout .creation-picker,
+  body.phone #content .creation-layout .creation-preview,
+  body.phone #content .creation-layout .creation-stats { width: 100%; min-width: 0; }
+  body.phone #content .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--phone-gap-1); min-width: 0; }
+  body.phone #content .form-row > * { min-width: 0; }
+}
+
+/* Landscape: retain the sheet height and let the content, not the viewport, scroll. */
+@media (orientation: landscape) {
+  body.phone:not(.title-mode):not([data-screen="battle"]) #overlay .modal { height: var(--vh100); max-height: var(--vh100); }
+  body.phone:not(.title-mode):not([data-screen="battle"]) #overlay #content { padding-top: var(--phone-gap-2); padding-bottom: max(var(--phone-gap-2), var(--safe-b)); }
+  body.phone #content .grid,
+  body.phone #content #dex-grid,
+  body.phone #content .modal .grid:has(.race-card),
+  body.phone #content .codex-grid,
+  body.phone #content .admin-grid,
+  body.phone #content .admin-items-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.phone #content .storage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.phone #content .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--phone-gap-3); min-width: 0; }
+  body.phone #content .split > * { min-width: 0; }
+  body.phone #content .party-portrait.party-slot { width: min(100%, 112px); }
+  body.phone #content .loadout-slot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.phone #content .loadout-learned-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

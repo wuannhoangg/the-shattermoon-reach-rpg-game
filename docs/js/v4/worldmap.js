@@ -125,7 +125,7 @@
     ctx.save(); ctx.strokeStyle = '#4a3018'; ctx.lineWidth = 14; ctx.strokeRect(0, 0, W, H); ctx.strokeStyle = '#8a6a3c'; ctx.lineWidth = 2; ctx.strokeRect(10, 10, W - 20, H - 20); ctx.restore();
     // title + compass
     ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(38,22,30,0.88)'; ctx.fillRect(18, 16, 300, 54); ctx.strokeStyle = '#b79a66'; ctx.lineWidth = 2; ctx.strokeRect(18, 16, 300, 54);
-    ctx.fillStyle = '#f4e6c4'; ctx.font = '700 22px "VTN Title",Georgia,serif'; ctx.fillText('Vực Tàn Nguyệt', 32, 44); ctx.font = '500 11px "VTN UI",sans-serif'; ctx.fillStyle = '#c7b697'; ctx.fillText('Mười miền dưới trăng vỡ', 32, 61);
+    ctx.fillStyle = '#f4e6c4'; ctx.font = '700 22px "VTN Title",Georgia,serif'; ctx.fillText('Tàn Nguyệt', 32, 44); ctx.font = '500 11px "VTN UI",sans-serif'; ctx.fillStyle = '#c7b697'; ctx.fillText('Mười miền dưới trăng vỡ', 32, 61);
     if (ok('compass.png')) { ctx.globalAlpha = 0.85; ctx.drawImage(imgs['compass.png'], W - 130, H - 140, 110, 110); ctx.globalAlpha = 1; }
   }
   function hit(data, canvas, cx, cy) {

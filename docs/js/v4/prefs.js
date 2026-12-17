@@ -49,8 +49,8 @@
     if (!Object.keys(patch).length) return;
     value = next; if ('layout' in patch) applyLayout(); listeners.forEach(fn => { try { fn(value, patch); } catch (err) { console.error(err); } });
   });
-  /* Layout mode: on phones and tablets the viewport width decides which layout the page uses. */
-  const VIEWPORT = {auto: 'width=device-width,initial-scale=1,viewport-fit=cover', desktop: 'width=1180,viewport-fit=cover', phone: 'width=640,viewport-fit=cover'};
+  /* The phone shell owns responsive units; preferences must never install a fixed design viewport. */
+  const VIEWPORT = {auto: 'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover', desktop: 'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover', phone: 'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover'};
   function applyLayout() {
     const mode = 'auto', meta = g.document && g.document.querySelector('meta[name=viewport]');
     if (meta) meta.setAttribute('content', VIEWPORT[mode]);
@@ -64,6 +64,7 @@
     g.VTNPrefs.set({viewRange: next});
     const hint = g.document?.getElementById('view-range-hint') || Object.assign(g.document.createElement('div'), {id: 'view-range-hint'});
     hint.style.cssText = 'position:fixed;left:50%;top:14%;transform:translateX(-50%);z-index:50;padding:6px 14px;border:1px solid #947344;background:#151020e6;color:#f0debc;font:600 14px sans-serif;pointer-events:none;transition:opacity .4s';
+    if (g.document.body?.classList.contains('phone')) hint.style.cssText = 'border:1px solid #947344;background:#151020e6;color:#f0debc;font-weight:600;pointer-events:none;transition:opacity .4s';
     hint.textContent = 'Tầm nhìn: ' + RANGE_NAME[next]; hint.style.opacity = '1'; if (!hint.isConnected) g.document.body.appendChild(hint);
     clearTimeout(stepRange.t); stepRange.t = setTimeout(() => { hint.style.opacity = '0'; }, 900);
   }

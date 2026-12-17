@@ -1,0 +1,476 @@
+/* Phone UI: battle screen, title, character creation (body.phone only) */
+
+/* The phone battle is a deliberately dense, fixed frame.  Keep the stage
+   visible, then give the controls the remaining space; all phone overrides
+   live here so desktop P10-A/P10-V rules remain untouched. */
+body.phone[data-screen="battle"] .brand {
+  min-height: var(--phone-hit) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* The phone battle is a deliberately dense, fixed frame.  Keep the stage
+   visible, then give the controls the remaining space; all phone overrides
+   live here so desktop P10-A/P10-V rules remain untouched. */
+body.phone[data-screen="battle"] #overlay {
+  padding: 0 !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+body.phone[data-screen="battle"] #overlay .modal {
+  width: var(--vw100) !important;
+  height: var(--vh100) !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+body.phone[data-screen="battle"] #overlay .modal-head {
+  display: none !important;
+}
+body.phone[data-screen="battle"] #content {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: calc(var(--u) * 5px) !important;
+  overflow: hidden !important;
+  display: flex !important;
+}
+body.phone[data-screen="battle"] .battle-shell, body.phone[data-screen="battle"] .battle-desk {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: grid !important;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: calc(var(--u) * 5px);
+}
+body.phone[data-screen="battle"] .battle-topbar {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: calc(var(--u) * 4px);
+  min-height: calc(var(--u) * 42px);
+}
+body.phone[data-screen="battle"] .battle-round-plate {
+  min-width: 0;
+  min-height: calc(var(--u) * 38px);
+  padding: calc(var(--u) * 4px) calc(var(--u) * 8px);
+  font-size: max(15px, calc(var(--u) * 17px));
+  white-space: nowrap;
+  clip-path: none;
+}
+body.phone[data-screen="battle"] .battle-round-plate img {
+  width: calc(var(--u) * 24px);
+  height: calc(var(--u) * 24px);
+}
+body.phone[data-screen="battle"] .battle-turn-strip {
+  justify-content: center;
+  min-width: 0;
+  min-height: calc(var(--u) * 44px);
+  gap: calc(var(--u) * 5px);
+  overflow: hidden;
+}
+body.phone[data-screen="battle"] .battle-turn-diamond {
+  width: calc(var(--u) * 28px);
+  height: calc(var(--u) * 28px);
+  flex-basis: calc(var(--u) * 28px);
+}
+body.phone[data-screen="battle"] .battle-turn-diamond .class-battle-sprite {
+  width: calc(var(--u) * 28px);
+  height: calc(var(--u) * 28px);
+}
+body.phone[data-screen="battle"] .battle-turn-diamond canvas {
+  width: calc(var(--u) * 38px) !important;
+  height: calc(var(--u) * 38px) !important;
+}
+body.phone[data-screen="battle"] .battle-speed-button, body.phone[data-screen="battle"] .battle-help-button, body.phone[data-screen="battle"] .battle-settings-button {
+  min-width: var(--phone-hit);
+  min-height: var(--phone-hit);
+  padding: calc(var(--u) * 4px) calc(var(--u) * 6px);
+  font-size: max(11px, calc(var(--u) * 11px));
+}
+body.phone[data-screen="battle"] .battle-help-button {
+  width: var(--phone-hit);
+}
+body.phone[data-screen="battle"] .battle-settings-button span {
+  display: none !important;
+}
+body.phone[data-screen="battle"] .battle-stage-wrap {
+  position: relative;
+  min-width: 0;
+  min-height: 0 !important;
+  height: auto;
+  overflow: hidden;
+  background: #0a0d13;
+  border: 1px solid #3d4756;
+}
+body.phone[data-screen="battle"] .battle-stage-wrap .battle-stage {
+  position: absolute !important;
+  left: 50%;
+  top: 50%;
+  max-width: none !important;
+  transform: translate(-50%, -50%);
+  image-rendering: pixelated;
+}
+body.phone[data-screen="battle"] .battle-enemy-card {
+  display: none;
+}
+body.phone[data-screen="battle"] .battle-bottom {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) minmax(0, .72fr) !important;
+  gap: calc(var(--u) * 5px) !important;
+  width: 100%;
+  height: clamp(calc(var(--u) * 164px), 32dvh, calc(var(--u) * 236px));
+  min-height: calc(var(--u) * 150px);
+}
+body.phone[data-screen="battle"] .battle-party-panel, body.phone[data-screen="battle"] .battle-command-dock, body.phone[data-screen="battle"] .battle-log-panel {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: calc(var(--u) * 6px) !important;
+  background: #121821 !important;
+  background-image: none !important;
+  border: 1px solid #59677a !important;
+  box-shadow: none !important;
+}
+body.phone[data-screen="battle"] .battle-party-panel {
+  display: flex !important;
+  flex-direction: column;
+  gap: calc(var(--u) * 4px);
+  overflow: auto;
+}
+body.phone[data-screen="battle"] .battle-section-kicker {
+  flex: 0 0 auto;
+  padding: 0 calc(var(--u) * 2px) calc(var(--u) * 3px);
+  font-size: max(11px, calc(var(--u) * 11px));
+}
+body.phone[data-screen="battle"] .battle-party-card {
+  display: grid !important;
+  grid-template-columns: calc(var(--u) * 48px) minmax(0, 1fr);
+  gap: calc(var(--u) * 6px);
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: calc(var(--u) * 58px);
+  padding: calc(var(--u) * 4px) !important;
+  background: #18202b !important;
+  background-image: none !important;
+  border: 1px solid #4a586b !important;
+  transform: none !important;
+}
+body.phone[data-screen="battle"] .battle-party-portrait {
+  width: calc(var(--u) * 46px) !important;
+  height: 100% !important;
+  min-height: calc(var(--u) * 42px);
+  max-height: calc(var(--u) * 72px);
+  clip-path: none !important;
+  border: 1px solid #66768c;
+  background: #0e131b;
+}
+body.phone[data-screen="battle"] .battle-party-portrait .battle-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+body.phone[data-screen="battle"] .battle-party-portrait canvas {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: contain;
+}
+body.phone[data-screen="battle"] .battle-party-name strong {
+  font-size: max(13px, calc(var(--u) * 15px));
+}
+body.phone[data-screen="battle"] .battle-party-name span, body.phone[data-screen="battle"] .battle-meter-label, body.phone[data-screen="battle"] .battle-party-status {
+  font-size: max(11px, calc(var(--u) * 11px));
+}
+body.phone[data-screen="battle"] .battle-meter-label {
+  margin-top: calc(var(--u) * 2px);
+}
+body.phone[data-screen="battle"] .battle-meter {
+  height: calc(var(--u) * 6px);
+  margin: calc(var(--u) * 2px) 0;
+}
+body.phone[data-screen="battle"] .battle-command-dock {
+  display: flex !important;
+  flex-direction: column;
+  gap: calc(var(--u) * 5px);
+}
+body.phone[data-screen="battle"] .battle-console {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+}
+body.phone[data-screen="battle"] .battle-console-main {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 5px);
+  min-height: 100%;
+}
+body.phone[data-screen="battle"] .battle-turn-hint {
+  flex: 0 0 auto;
+  padding: 0 calc(var(--u) * 2px);
+  font-size: max(11px, calc(var(--u) * 11px));
+  line-height: 1.25;
+}
+body.phone[data-screen="battle"] .battle-command-row {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(calc(var(--u) * 44px), 1fr);
+  gap: calc(var(--u) * 5px);
+  flex: 1 1 auto;
+  min-height: 0;
+}
+body.phone[data-screen="battle"] .battle-command-button {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: var(--phone-hit) !important;
+  height: auto;
+  padding: calc(var(--u) * 4px) !important;
+  gap: calc(var(--u) * 3px);
+  background: #1a222e !important;
+  background-image: none !important;
+  border: 1px solid #5b6b80 !important;
+}
+body.phone[data-screen="battle"] .battle-command-button span {
+  font-size: max(13px, calc(var(--u) * 14px));
+  line-height: 1.1;
+  white-space: normal;
+  text-align: center;
+}
+body.phone[data-screen="battle"] .battle-command-button small {
+  display: none !important;
+}
+body.phone[data-screen="battle"] .battle-action-icon {
+  width: calc(var(--u) * 24px);
+  height: calc(var(--u) * 24px);
+}
+body.phone[data-screen="battle"] .battle-panel-head strong {
+  font-size: max(15px, calc(var(--u) * 17px)) !important;
+}
+body.phone[data-screen="battle"] .battle-panel-head small, body.phone[data-screen="battle"] .battle-skill-card small, body.phone[data-screen="battle"] .battle-skill-stats, body.phone[data-screen="battle"] .battle-item-grid button, body.phone[data-screen="battle"] .battle-switch-card, body.phone[data-screen="battle"] .battle-overflow-actions .battle-command-button {
+  font-size: max(11px, calc(var(--u) * 11px));
+}
+body.phone[data-screen="battle"] .battle-back-button {
+  min-height: var(--phone-hit);
+  padding: calc(var(--u) * 4px) calc(var(--u) * 8px);
+  font-size: max(11px, calc(var(--u) * 11px));
+}
+body.phone[data-screen="battle"] .battle-skill-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--u) * 4px);
+}
+body.phone[data-screen="battle"] .battle-skill-card {
+  min-height: var(--phone-hit) !important;
+  padding: calc(var(--u) * 5px) !important;
+  overflow: hidden;
+}
+body.phone[data-screen="battle"] .battle-skill-card strong {
+  font-size: max(13px, calc(var(--u) * 14px));
+}
+body.phone[data-screen="battle"] .battle-targets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 4px);
+}
+body.phone[data-screen="battle"] .battle-targets button, body.phone[data-screen="battle"] .battle-item-grid button, body.phone[data-screen="battle"] .battle-switch-card {
+  min-width: var(--phone-hit);
+  min-height: var(--phone-hit);
+}
+body.phone[data-screen="battle"] .battle-log-panel {
+  display: flex;
+  flex-direction: column;
+}
+body.phone[data-screen="battle"] .battle-log-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 3px);
+  font-size: max(11px, calc(var(--u) * 11px));
+  line-height: 1.3;
+}
+body.phone[data-screen="battle"] .battle-log-list p {
+  margin: 0;
+  padding: calc(var(--u) * 2px) calc(var(--u) * 3px);
+}
+body.phone[data-screen="battle"] .battle-history, body.phone[data-screen="battle"] .battle-log-strip {
+  display: none !important;
+}
+body.phone[data-screen="battle"] .battle-history, body.phone[data-screen="battle"] .battle-log-strip { display: none !important; }
+
+/* Portrait: stage, one compact party row, then a six-button 3x2 dock. */
+body.phone.phone-portrait[data-screen="battle"] .battle-shell, body.phone.phone-portrait[data-screen="battle"] .battle-desk {
+  grid-template-rows: auto minmax(calc(var(--u) * 150px), 1fr) auto;
+}
+body.phone.phone-portrait[data-screen="battle"] .battle-topbar {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "round speed settings" "turn turn turn";
+  gap: calc(var(--u) * 4px);
+}
+body.phone.phone-portrait[data-screen="battle"] .battle-round-plate { grid-area: round; }
+body.phone.phone-portrait[data-screen="battle"] .battle-turn-strip { grid-area: turn; }
+body.phone.phone-portrait[data-screen="battle"] .battle-speed-button { grid-area: speed; }
+body.phone.phone-portrait[data-screen="battle"] .battle-help-button { display: none; }
+body.phone.phone-portrait[data-screen="battle"] .battle-settings-button { grid-area: settings; }
+body.phone.phone-portrait[data-screen="battle"] .battle-stage-wrap {
+  min-height: calc(var(--u) * 170px) !important;
+}
+body.phone.phone-portrait[data-screen="battle"] .battle-bottom {
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: auto auto minmax(calc(var(--u) * 138px), auto);
+  height: auto;
+  min-height: 0;
+  max-height: 54dvh;
+}
+body.phone.phone-portrait[data-screen="battle"] .battle-party-panel {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: calc(var(--u) * 3px);
+  min-height: calc(var(--u) * 86px);
+  overflow: hidden;
+}
+body.phone.phone-portrait[data-screen="battle"] .battle-section-kicker {
+  grid-column: 1 / -1;
+}
+body.phone.phone-portrait[data-screen="battle"] .battle-party-card {
+  grid-template-columns: minmax(calc(var(--u) * 32px), .35fr) minmax(0, 1fr);
+  gap: calc(var(--u) * 3px);
+  min-height: calc(var(--u) * 68px);
+  padding: calc(var(--u) * 3px) !important;
+  text-align: left;
+}
+body.phone.phone-portrait[data-screen="battle"] .battle-party-portrait {
+  width: 100% !important;
+  min-height: calc(var(--u) * 46px);
+  max-height: calc(var(--u) * 58px);
+}
+body.phone.phone-portrait[data-screen="battle"] .battle-party-name {
+  display: block;
+  margin-bottom: calc(var(--u) * 2px);
+}
+body.phone.phone-portrait[data-screen="battle"] .battle-party-name strong {
+  display: block;
+  font-size: max(11px, calc(var(--u) * 12px));
+}
+body.phone.phone-portrait[data-screen="battle"] .battle-meter-label {
+  font-size: max(11px, calc(var(--u) * 11px));
+}
+body.phone.phone-portrait[data-screen="battle"] .battle-command-dock {
+  min-height: calc(var(--u) * 148px);
+}
+body.phone.phone-portrait[data-screen="battle"] .battle-turn-hint {
+  display: none;
+}
+body.phone.phone-portrait[data-screen="battle"] .battle-command-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(calc(var(--u) * 44px), 1fr);
+}
+body.phone.phone-portrait[data-screen="battle"] .battle-log-panel {
+  display: none;
+}
+
+/* Short portrait phones need a smaller art window rather than a clipped
+   party card.  The command grid keeps its 44*u touch rows. */
+body.phone.phone-portrait[data-screen="battle"] .battle-party-card {
+  min-height: 0;
+}
+@media (max-height: 700px) {
+  body.phone.phone-portrait[data-screen="battle"] .battle-stage-wrap {
+    min-height: calc(var(--u) * 132px) !important;
+  }
+  body.phone.phone-portrait[data-screen="battle"] .battle-party-panel {
+    min-height: calc(var(--u) * 86px);
+  }
+  body.phone.phone-portrait[data-screen="battle"] .battle-party-card {
+    min-height: calc(var(--u) * 58px);
+  }
+  body.phone.phone-portrait[data-screen="battle"] .battle-party-portrait {
+    min-height: calc(var(--u) * 38px);
+  }
+}
+
+/* Landscape: preserve a broad stage and keep party/commands/log in columns. */
+body.phone.phone-landscape[data-screen="battle"] .battle-shell, body.phone.phone-landscape[data-screen="battle"] .battle-desk {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+body.phone.phone-landscape[data-screen="battle"] .battle-topbar {
+  min-height: calc(var(--u) * 34px);
+}
+body.phone.phone-landscape[data-screen="battle"] .battle-round-plate {
+  min-height: calc(var(--u) * 34px);
+  font-size: max(13px, calc(var(--u) * 14px));
+}
+body.phone.phone-landscape[data-screen="battle"] .battle-turn-strip {
+  min-height: calc(var(--u) * 30px);
+}
+body.phone.phone-landscape[data-screen="battle"] .battle-turn-diamond {
+  width: calc(var(--u) * 23px);
+  height: calc(var(--u) * 23px);
+  flex-basis: calc(var(--u) * 23px);
+}
+body.phone.phone-landscape[data-screen="battle"] .battle-speed-button, body.phone.phone-landscape[data-screen="battle"] .battle-help-button, body.phone.phone-landscape[data-screen="battle"] .battle-settings-button {
+  min-width: calc(var(--u) * 44px);
+  min-height: calc(var(--u) * 44px);
+}
+body.phone.phone-landscape[data-screen="battle"] .battle-bottom {
+  grid-template-columns: minmax(calc(var(--u) * 142px), .78fr) minmax(0, 1.8fr) minmax(calc(var(--u) * 118px), .72fr) !important;
+  height: clamp(calc(var(--u) * 124px), 41dvh, calc(var(--u) * 174px));
+  min-height: calc(var(--u) * 116px);
+}
+body.phone.phone-landscape[data-screen="battle"] .battle-party-card {
+  grid-template-columns: calc(var(--u) * 34px) minmax(0, 1fr);
+  gap: calc(var(--u) * 4px);
+  min-height: calc(var(--u) * 43px);
+  padding: calc(var(--u) * 2px) calc(var(--u) * 3px) !important;
+}
+body.phone.phone-landscape[data-screen="battle"] .battle-party-portrait {
+  width: calc(var(--u) * 32px) !important;
+  min-height: calc(var(--u) * 30px);
+  max-height: calc(var(--u) * 42px);
+}
+body.phone.phone-landscape[data-screen="battle"] .battle-party-name strong {
+  font-size: max(11px, calc(var(--u) * 12px));
+}
+body.phone.phone-landscape[data-screen="battle"] .battle-party-name span, body.phone.phone-landscape[data-screen="battle"] .battle-meter-label {
+  font-size: max(11px, calc(var(--u) * 11px));
+}
+body.phone.phone-landscape[data-screen="battle"] .battle-meter-label.mp {
+  display: none;
+}
+body.phone.phone-landscape[data-screen="battle"] .battle-meter {
+  height: calc(var(--u) * 5px);
+}
+body.phone.phone-landscape[data-screen="battle"] .battle-section-kicker, body.phone.phone-landscape[data-screen="battle"] .battle-turn-hint {
+  display: none;
+}
+body.phone.phone-landscape[data-screen="battle"] .battle-command-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(calc(var(--u) * 44px), 1fr);
+}
+body.phone.phone-landscape[data-screen="battle"] .battle-command-button span {
+  font-size: max(11px, calc(var(--u) * 12px));
+}
+body.phone.phone-landscape[data-screen="battle"] .battle-action-icon {
+  width: calc(var(--u) * 20px);
+  height: calc(var(--u) * 20px);
+}
+body.phone.phone-landscape[data-screen="battle"] .battle-log-list {
+  font-size: max(11px, calc(var(--u) * 11px));
+}

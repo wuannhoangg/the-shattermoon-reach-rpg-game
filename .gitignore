@@ -1,0 +1,10 @@
+tools/ui-test/out/
+tools/ui-test/__pycache__/
+tools/ui-test/out*/
+
+# scratch
+tmp/
+tools/ui-test/d-scratch/
+tools/ui-test/*.png
+tools/ui-test/check_dom.py
+tools/ui-test/dom_inspect.py

@@ -91,5 +91,5 @@ export const QUESTS=[
  {id:'rare',title:'04 · Người trong truyền thuyết',desc:'Gặp một khế thú dành riêng cho sự kiện, rồi lập khế thành công.',type:'rare',target:1,reward:550},
  {id:'pilgrim',title:'05 · Người vá bản đồ',desc:'Khám phá mười vùng đất, từ hang sâu tới thành trên không.',type:'explore',target:10,reward:800},
  {id:'archive',title:'06 · Người giữ sinh linh',desc:'Sưu tầm hai mươi loài khế thú.',type:'capture',target:20,reward:1000},
- {id:'moon',title:'07 · Những mảnh Trăng Vỡ',desc:'Đánh bại hoặc lập khế với mười trùm sinh thái khác nhau, rồi quyết định số phận Vực Tàn Nguyệt.',type:'boss',target:10,reward:2000}
+ {id:'moon',title:'07 · Những mảnh Trăng Vỡ',desc:'Đánh bại hoặc lập khế với mười trùm sinh thái khác nhau, rồi quyết định số phận Tàn Nguyệt.',type:'boss',target:10,reward:2000}
 ];

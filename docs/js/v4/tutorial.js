@@ -3,7 +3,7 @@
   'use strict';
   const PAGES = [
     {t: 'Mục tiêu và cách chơi', h: `
-      <p>Bạn là một người bị triệu hồi từ thế giới khác tới Vực Tàn Nguyệt. Bạn có một năng lực hiếm: lập <b>Khế Hồn</b> với những sinh linh đã mất trái tim và trả lại trái tim cho chúng.</p>
+      <p>Bạn là một người bị triệu hồi từ thế giới khác tới Tàn Nguyệt. Bạn có một năng lực hiếm: lập <b>Khế Hồn</b> với những sinh linh đã mất trái tim và trả lại trái tim cho chúng.</p>
       <ul>
         <li><b>Đi theo nhiệm vụ.</b> Thẻ nhiệm vụ ở góc màn hình luôn nói bước tiếp theo. Bấm nút <b>Hành trình</b> (phím <kbd>J</kbd>) để xem đầy đủ và để nhân vật tự tìm đường tới nơi cần đến.</li>
         <li><b>Lập khế khế thú</b> để lập đội. Khế thú ra trận cùng bạn.</li>

@@ -12,7 +12,7 @@ export const NPCS_DATA = [
     color: '#5ca365',
     duelSquad: ['m_001', 'm_005', 'm_012'],
     duelLevel: 4,
-    greeting: 'Rễ cây dưới Thánh Điện đang run rẩy. Ngươi mang huyết thống mới đến Vực Tàn Nguyệt để săn quái hay để lắng nghe lời hứa bị chôn vùi?',
+    greeting: 'Rễ cây dưới Thánh Điện đang run rẩy. Ngươi mang huyết thống mới đến Tàn Nguyệt để săn quái hay để lắng nghe lời hứa bị chôn vùi?',
     choices: [
       {
         label: 'Hỏi về bí mật tiến hóa & 10 thứ bậc của 200 quái vật',

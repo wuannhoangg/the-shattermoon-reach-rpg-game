@@ -1,315 +1,237 @@
-/* Chế độ điện thoại (body.phone). Trình duyệt dùng khung thiết kế rộng 1024px rồi tự co vừa chiều rộng máy,
-   nên màn hình chọn nhân vật giữ dáng máy tính; các bảng trong game được ép vừa màn hình ngang (không to hơn màn hình).
-   iPhone 14 Pro ngang: 852x393 -> co 0,83 -> khung thiết kế ~1024x472 (còn ~400 khi Safari hiện thanh địa chỉ). */
-body.phone{
- --safe-l:env(safe-area-inset-left,0px);--safe-r:env(safe-area-inset-right,0px);--safe-b:env(safe-area-inset-bottom,0px);
- touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;overscroll-behavior:none;
- -webkit-text-size-adjust:100%;text-size-adjust:100%
+/* Tàn Nguyệt phone shell. Every phone-only rule is scoped below body.phone. */
+body.phone {
+  --phone-gap-1: calc(var(--u) * 4px);
+  --phone-gap-2: calc(var(--u) * 8px);
+  --phone-gap-3: calc(var(--u) * 12px);
+  --phone-gap-4: calc(var(--u) * 16px);
+  --phone-hit: max(40px, calc(var(--u) * 44px));
+  width: var(--vw100);
+  height: var(--vh100);
+  min-height: 0;
+  overflow: hidden;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
-body.phone,body.phone button{-webkit-user-select:none;user-select:none}
-body.phone #content,body.phone .story-text,body.phone .lore,body.phone .card p{-webkit-user-select:text;user-select:text}
+body.phone, body.phone button { user-select: none; }
+body.phone #content, body.phone .story-text, body.phone .lore, body.phone .card p { user-select: text; }
+body.phone #game-ui { width: var(--vw100); height: var(--vh100); min-height: 0; overflow: hidden; }
+body.phone #game-ui > main { min-height: 0; overflow: hidden; }
+body.phone button, body.phone a[role="button"] { min-height: var(--phone-hit); }
+body.phone small { font-size: max(11px, calc(var(--u) * 11px)); }
 
-/* ---------- nút chuyển chế độ ở màn hình chính ---------- */
-#phone-toggle{position:fixed;left:16px;bottom:46px;top:auto;right:auto;z-index:2000;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:6px 12px;background:#1b1428ee;border:1px solid #9b7b51;color:#e8d8b4;font:500 11px/1.25 var(--vtn-ui,sans-serif);cursor:pointer}
-#phone-toggle b{font:700 13px/1.25 var(--vtn-ui,sans-serif);color:#f2dfb8}
-#phone-toggle[hidden]{display:none}
-
-/* ---------- khung thế giới (chỉ khi đang chơi) ---------- */
-body.phone:not(.title-mode) #game-ui>header{min-height:0!important;height:32px!important;max-height:32px!important;overflow:hidden;box-sizing:border-box;padding:0 calc(10px + var(--safe-r)) 0 calc(10px + var(--safe-l))!important;gap:8px}
-body.phone:not(.title-mode) #game-ui>header .brand{font-size:14px!important}
-body.phone:not(.title-mode) .admin-chip,body.phone:not(.title-mode) #game-ui>header .brand small,body.phone:not(.title-mode) #identity{display:none!important}
-body.phone:not(.title-mode) #candles{transform:scale(.85);transform-origin:right center}
-body.phone:not(.title-mode) #game-ui>#location{top:36px!important;left:calc(70px + var(--safe-l))!important;right:140px!important;padding:3px 8px!important;max-width:none!important}
-body.phone:not(.title-mode) #location h1{font-size:16px!important;line-height:1.2}
-body.phone:not(.title-mode) #location small,body.phone:not(.title-mode) #location p,body.phone:not(.title-mode) #time-info{display:none!important}
-body.phone:not(.title-mode) #nav{top:38px!important;left:calc(8px + var(--safe-l))!important;gap:6px!important;width:auto!important}
-body.phone:not(.title-mode) #nav>button,body.phone:not(.title-mode) #nav .nav-more>button{width:50px!important;min-width:0!important;max-width:50px!important;height:44px!important;min-height:44px;padding:0!important;justify-content:center;overflow:hidden}
-body.phone:not(.title-mode) #nav{width:50px!important;min-width:0!important}
-body.phone:not(.title-mode) #nav>button .nav-label,body.phone:not(.title-mode) #nav>.nav-more .nav-label,body.phone:not(.title-mode) #nav kbd{display:none!important}
-body.phone:not(.title-mode) #nav>button img,body.phone:not(.title-mode) #nav .nav-more>button img{width:28px!important;height:28px!important}
-body.phone:not(.title-mode) .world-minimap{width:62px!important;height:62px!important;top:36px!important;right:calc(10px + var(--safe-r))!important;border-width:2px!important}
-body.phone:not(.title-mode) .world-minimap span{font-size:10px!important;bottom:3px!important}
-body.phone:not(.title-mode) #hint{left:50%!important;bottom:calc(8px + var(--safe-b))!important;max-width:min(60vw,460px)!important;font-size:0!important;padding:6px 10px!important;opacity:.9}
-body.phone:not(.title-mode) #hint::after{content:'Chạm đất để đi · chạm NPC hoặc vật để tự tới và tương tác';font-size:12px;line-height:1.4}
-body.phone:not(.title-mode) #toast{top:40px!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;max-width:min(60vw,480px)!important;font-size:calc(13px*var(--ps,1))!important;padding:6px 12px!important}
-body.phone:not(.title-mode) #hero-hud,body.phone:not(.title-mode) #party-hud,body.phone:not(.title-mode) #game-ui>main>aside .feed-section{display:none!important}
-
-/* ---------- nút cảm ứng nổi ---------- */
-#phone-pad{display:none;position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;flex-direction:row-reverse;align-items:flex-end;gap:12px;pointer-events:none}
-#phone-pad.on{display:flex}
-#phone-pad button{pointer-events:auto;font:700 16px/1.1 var(--vtn-ui,sans-serif);color:#f6e8c8;background:#2c2140ee;border:2px solid #b8924f;box-shadow:0 3px 10px #000a;touch-action:manipulation}
-#phone-pad .pp-zoom{display:flex;gap:10px}
-#phone-pad .pp-zoom button{width:50px;height:50px;border-radius:50%;font-size:28px;padding:0}
-#phone-pad #pp-act{min-width:150px;max-width:240px;height:62px;border-radius:31px;padding:6px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#6a2f7cf2;border-color:#e3c58d}
-#phone-pad #pp-act[hidden]{display:none}
-#phone-pad #pp-act b{font-size:17px}
-#phone-pad #pp-act small{font:500 12px/1.2 var(--vtn-ui,sans-serif);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.9}
-#phone-pad #pp-act:active,#phone-pad .pp-zoom button:active{transform:scale(.94)}
-
-/* ---------- nhắc xoay ngang (chặn chơi dọc) ---------- */
-#phone-rotate{display:none;position:fixed;inset:0;z-index:300;background:#0b0813;align-items:center;justify-content:center;text-align:center;padding:24px}
-#phone-rotate.on{display:flex}
-#phone-rotate .pr-box{max-width:min(320px,90vw)}
-#phone-rotate .pr-icon{width:64px;height:100px;margin:0 auto 16px;border:4px solid #e3c58d;border-radius:12px;animation:pr-turn 2.4s ease-in-out infinite}
-#phone-rotate h2{font:600 24px/1.3 var(--vtn-title,serif);color:#f2dfb8;margin:0 0 8px}
-#phone-rotate p{color:#cdbfa8;font-size:15px;line-height:1.6}
-#phone-rotate button{margin-top:14px;min-height:44px;padding:8px 18px;background:#33263e;border:1px solid #af8d59;color:#f1e5ce;font-size:14px}
-@keyframes pr-turn{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
-
-/* ---------- bảng (modal) trong game: vừa khít màn hình ngang, vùng cuộn lớn ---------- */
-body.phone:not(.title-mode):not(.creating):not([data-screen='battle']) #overlay{padding:0!important;align-items:stretch!important}
-body.phone:not(.title-mode):not(.creating):not([data-screen='battle']) #overlay .modal{width:100vw!important;max-width:none!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;border-radius:0!important;display:flex!important;flex-direction:column;box-sizing:border-box;padding-left:var(--safe-l);padding-right:var(--safe-r)}
-body.phone:not(.title-mode):not(.creating):not([data-screen='battle']) #overlay .modal-head{flex:0 0 auto;min-height:42px!important;padding:2px 12px!important;gap:8px}
-body.phone:not(.title-mode):not(.creating) #overlay .modal-head small{display:none!important}
-body.phone:not(.title-mode):not(.creating):not([data-screen='battle']) #overlay .modal-head h2{font-size:20px!important;line-height:1.2}
-body.phone:not(.title-mode):not(.creating) #close-modal{min-width:72px;min-height:40px;font-size:15px}
-body.phone:not(.title-mode):not(.creating):not([data-screen='battle']) #content{flex:1 1 auto;min-height:0;overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:10px 16px calc(14px + var(--safe-b))!important;font-size:calc(14px*var(--ps,1));line-height:1.6;max-height:none!important}
-body.phone:not(.title-mode):not(.creating) #content::-webkit-scrollbar{width:12px}
-body.phone:not(.title-mode):not(.creating) #content::-webkit-scrollbar-thumb{background:#9b7b51;border-radius:6px;border:2px solid #15101f}
-body.phone:not(.title-mode):not(.creating) #content::-webkit-scrollbar-track{background:#15101f}
-body.phone:not(.title-mode):not(.creating):not([data-screen='battle']) #content p,body.phone:not(.title-mode):not(.creating):not([data-screen='battle']) #content li,body.phone:not(.title-mode):not(.creating):not([data-screen='battle']) #content .lore,body.phone:not(.title-mode):not(.creating):not([data-screen='battle']) #content .card p{font-size:calc(14px*var(--ps,1))!important;line-height:1.65}
-body.phone:not(.title-mode):not(.creating):not([data-screen='battle']) #content small,body.phone:not(.title-mode):not(.creating):not([data-screen='battle']) #content .small{font-size:calc(11.5px*var(--ps,1))!important}
-body.phone:not(.title-mode):not(.creating):not([data-screen='battle']) #content h2{font-size:calc(11.5px*var(--ps,1))!important}
-body.phone:not(.title-mode):not(.creating):not([data-screen='battle']) #content h3{font-size:calc(11.5px*var(--ps,1))!important}
-body.phone:not(.title-mode):not(.creating):not([data-screen='battle']) #content .intro{padding:10px 14px}
-body.phone:not(.title-mode):not(.creating):not([data-screen='battle']) #content button{min-height:44px;font-size:calc(11.5px*var(--ps,1));padding:8px 14px}
-body.phone:not(.title-mode):not(.creating) .set-diff{grid-template-columns:repeat(2,minmax(0,1fr))}
-
-/* ---------- hội thoại cốt truyện ---------- */
-body.phone .story-dialogue{width:calc(100% - var(--safe-l) - var(--safe-r) - 20px)!important;max-width:none!important;bottom:calc(8px + var(--safe-b))!important;padding:10px 16px!important;grid-template-columns:110px minmax(0,1fr)!important;gap:14px!important;max-height:76dvh!important;overflow-y:auto;-webkit-overflow-scrolling:touch}
-body.phone .story-dialogue.no-portrait{grid-template-columns:minmax(0,1fr)!important}
-body.phone .story-dialogue .story-portrait{min-height:110px!important;max-height:150px}
-body.phone .story-dialogue .story-speaker{font-size:calc(14px*var(--ps,1))!important;padding:0!important}
-body.phone .story-dialogue .story-speaker[data-speaker="DẪN"]{font-size:calc(14.5px*var(--ps,1))!important}
-body.phone .story-dialogue .story-text{font-size:calc(14.5px*var(--ps,1))!important;line-height:1.6!important;min-height:2.6em!important}
-body.phone .story-dialogue .story-choice{font-size:calc(14px*var(--ps,1))!important;padding:10px 14px!important;min-height:44px;line-height:1.5!important}
-body.phone .story-dialogue .story-controls{margin-top:6px!important;gap:10px!important}
-body.phone .story-dialogue .story-controls span{display:none}
-body.phone .story-dialogue .story-controls button{min-height:44px;min-width:96px;font-size:15px!important}
-body.phone .story-dialogue .story-controls .story-back{font-size:0!important}
-body.phone .story-dialogue .story-controls .story-back::after{content:'Bỏ qua';font-size:15px}
-
-/* ---------- chiến đấu ---------- */
-
-
-/* ---------- tạo nhân vật: vừa khít một màn hình ngang, nút điều hướng luôn thấy ---------- */
-body.phone.creating #overlay{padding:0!important;align-items:stretch!important}
-body.phone.creating #overlay .modal{width:100vw!important;max-width:none!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;border-radius:0!important;display:flex!important;flex-direction:column;box-sizing:border-box;padding-left:var(--safe-l);padding-right:var(--safe-r)}
-body.phone.creating #overlay .modal-head{display:none!important}
-body.phone.creating #content{flex:1 1 auto;min-height:0;overflow:hidden!important;padding:6px 12px calc(6px + var(--safe-b))!important;max-height:none!important}
-body.phone.creating .creation-shell{display:flex!important;flex-direction:column;height:100%;min-height:0;gap:6px;margin:0!important;padding:0!important}
-body.phone.creating .creation-stepper{flex:0 0 auto;margin:0!important}
-body.phone.creating .creation-step{min-height:40px!important;padding:2px 10px!important}
-body.phone.creating .creation-step small{display:none!important}
-body.phone.creating .creation-layout{flex:1 1 auto;min-height:0;margin:0!important}
-body.phone.creating .creation-picker,body.phone.creating .creation-preview,body.phone.creating .creation-stats{min-height:0}
-body.phone.creating .creation-layout .choice-grid{flex:1 1 auto;min-height:0;max-height:none!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
-body.phone.creating .creation-shell>:last-child{flex:0 0 auto}
-body.phone.creating .creation-shell button.vtn-button{min-height:44px}
-body.phone.creating .creation-layout,body.phone.creating .creation-layout.has-stats{height:auto!important;max-height:none!important;flex:1 1 0!important;min-height:0!important;grid-template-rows:minmax(0,1fr)!important;align-items:stretch;overflow:hidden}
-body.phone.creating .creation-layout .creation-picker,body.phone.creating .creation-layout.has-stats .creation-picker{height:auto!important;max-height:none!important;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
-body.phone.creating .creation-layout .creation-preview,body.phone.creating .creation-layout .creation-stats{height:auto!important;max-height:none!important;overflow-y:auto}
-body.phone.creating .creation-layout,body.phone.creating .creation-layout.has-stats{grid-template-columns:minmax(0,1.15fr) minmax(300px,1fr)!important}
-
-/* ---------- chiến đấu trên màn hình thấp (~1024x460): bảng chọn chiêu phải đủ chỗ, sân khấu co lại ---------- */
-body.phone[data-screen='battle'] .battle-bottom{height:clamp(176px,63dvh,340px)!important;max-height:none!important}
-body.phone[data-screen='battle'] .battle-command-dock,body.phone[data-screen='battle'] .battle-console{min-height:0}
-body.phone[data-screen='battle'] .battle-panel-head{min-height:30px!important;padding-bottom:2px!important}
-body.phone[data-screen='battle'] .battle-skill-info-button{width:36px!important;height:36px!important}
-body.phone[data-screen='battle'] .battle-topbar{min-height:38px!important}
-
-/* menu "Thêm": bảng nổi có chữ, không phải lưới ô icon trống */
-body.phone:not(.title-mode) #nav .nav-extra{position:fixed!important;left:calc(66px + var(--safe-l))!important;top:38px!important;right:auto!important;bottom:auto!important;width:min(520px,62vw)!important;max-height:calc(100dvh - 56px)!important;overflow-y:auto!important;flex-direction:row!important;flex-wrap:wrap;gap:8px!important;padding:8px!important;background:#130f1dfa;border:1px solid #8d714b;z-index:70;-webkit-overflow-scrolling:touch}
-body.phone:not(.title-mode) #nav .nav-extra button{flex:1 1 44%!important;width:auto!important;min-width:150px!important;max-width:none!important;height:46px!important;display:flex!important;align-items:center;justify-content:flex-start!important;gap:10px;padding:0 12px!important;overflow:visible}
-body.phone:not(.title-mode) #nav .nav-extra button .nav-label{display:inline!important;font-size:15px;white-space:nowrap}
-body.phone:not(.title-mode) #nav .nav-extra button img{width:26px!important;height:26px!important;flex:none}
-
-/* hộp "Bỏ qua cảnh?" phải nằm trên khung hội thoại */
-body.phone .story-confirm{position:fixed!important;z-index:60!important;left:50%;top:50%;width:min(440px,calc(100vw - 80px))!important;padding:18px 20px!important}
-body.phone .story-confirm h2{font-size:22px!important}
-body.phone .story-confirm p{font-size:calc(11.5px*var(--ps,1))!important;margin-bottom:12px!important}
-body.phone .story-confirm button{min-height:46px;font-size:15px}
-body.phone .story-overlay:has(.story-confirm:not([hidden])) .story-dialogue{visibility:hidden}
-
-/* thẻ chiêu thức hẹp: ảnh chiêu và nút ⓘ nằm một hàng trên đầu thẻ, chữ bên dưới */
-body.phone[data-screen='battle'] .battle-skill{padding-top:38px!important}
-body.phone[data-screen='battle'] .battle-skill>.skill-ico,body.phone[data-screen='battle'] .battle-skill-wrap>.battle-skill>.skill-ico{left:8px!important;right:auto!important;top:7px!important;width:28px!important;height:28px!important}
-body.phone[data-screen='battle'] .battle-skill-info-button{top:5px!important;right:6px!important;width:34px!important;height:34px!important}
-
-/* màn hình rất thấp (Safari còn thanh công cụ): bỏ dòng mô tả phụ trong thẻ chiêu thức, giữ tên, hệ, MP, chỉ số, hiệu quả (mô tả đầy đủ xem ở nút ⓘ) */
-@media (max-height:440px){
- body.phone[data-screen='battle'] .battle-skill>small{display:none!important}
- body.phone[data-screen='battle'] .battle-skill{padding-top:36px!important}
- body.phone[data-screen='battle'] .battle-bottom{height:auto!important;max-height:none!important}
- body.phone[data-screen='battle'] .battle-stage-wrap{min-height:64px!important}
+/* ---------- title ---------- */
+body.phone #phone-toggle {
+  position: fixed; z-index: 210; left: calc(var(--u) * 12px + var(--safe-l));
+  bottom: calc(var(--u) * 12px + var(--safe-b));
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  min-height: var(--phone-hit); padding: calc(var(--u) * 6px) calc(var(--u) * 10px);
+  border: 1px solid #9b7b51; background: #1b1428ee; color: #e8d8b4;
+  font: 500 max(11px, calc(var(--u) * 11px))/1.2 var(--vtn-ui, sans-serif);
 }
+body.phone #phone-toggle b { color: #f2dfb8; font-size: max(13px, calc(var(--u) * 13px)); }
+body.phone #phone-toggle[hidden] { display: none; }
+body.phone:not(.title-mode) #phone-toggle { display: none !important; }
+body.phone .title-screen { width: var(--vw100); height: var(--vh100); overflow: auto; }
+body.phone .title-content { width: calc(var(--vw100) - var(--phone-gap-4) * 2); min-height: var(--vh100); height: auto; margin: 0 auto; padding: calc(var(--u) * 24px) 0 calc(var(--u) * 82px); }
+body.phone .title-brand-lockup #title-logo { max-width: 100%; white-space: normal; overflow-wrap: anywhere; font-size: clamp(calc(var(--u) * 42px), 13vw, calc(var(--u) * 68px)); line-height: .9; }
+body.phone .title-kicker { font-size: max(11px, calc(var(--u) * 11px)); letter-spacing: .12em; }
+body.phone .title-subtitle { font-size: max(15px, calc(var(--u) * 15px)); letter-spacing: .1em; }
+body.phone .title-panel { width: 100%; max-width: none; padding: calc(var(--u) * 12px); }
+body.phone .title-menu { gap: calc(var(--u) * 4px); }
+body.phone .title-menu-item { min-height: var(--phone-hit); height: auto; padding: calc(var(--u) * 8px) calc(var(--u) * 10px); grid-template-columns: calc(var(--u) * 28px) minmax(0, 1fr); }
+body.phone .title-menu-label { font-size: max(15px, calc(var(--u) * 21px)); line-height: 1.1; }
+body.phone .title-panel-caption, body.phone .title-keys { font-size: max(11px, calc(var(--u) * 11px)); white-space: normal; }
+body.phone .title-footer { position: static; margin-top: calc(var(--u) * 14px); font-size: max(11px, calc(var(--u) * 11px)); }
+body.phone.phone-landscape .title-screen { overflow: hidden; }
+body.phone.phone-landscape .title-content { height: var(--vh100); min-height: 0; padding: calc(var(--u) * 10px) 0 calc(var(--u) * 38px); }
+body.phone.phone-landscape .title-panel { width: min(100%, calc(var(--u) * 360px)); padding: calc(var(--u) * 10px); }
+body.phone.phone-landscape .title-menu { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--u) * 3px); }
+body.phone.phone-landscape .title-menu-item { min-height: max(44px, calc(var(--u) * 44px)); height: max(44px, calc(var(--u) * 44px)); padding: calc(var(--u) * 5px) calc(var(--u) * 6px); grid-template-columns: calc(var(--u) * 24px) minmax(0, 1fr); gap: calc(var(--u) * 6px); }
+body.phone.phone-landscape .title-menu-item .title-menu-icon { width: calc(var(--u) * 24px); height: calc(var(--u) * 24px); background-size: calc(var(--u) * 24px) calc(var(--u) * 24px); }
+body.phone.phone-landscape .title-menu-label { font-size: max(15px, calc(var(--u) * 17px)); }
+body.phone.phone-landscape .title-panel-caption { margin-top: calc(var(--u) * 6px); padding-top: calc(var(--u) * 6px); }
+body.phone.phone-landscape .title-keys { margin-top: calc(var(--u) * 6px); }
+body.phone.phone-landscape .title-footer { margin-top: calc(var(--u) * 6px); }
 
-/* khung xem trước: ảnh nhân vật co lại để còn chỗ cho mô tả (trước đây mô tả bị ép về 0px) */
-body.phone.creating .creation-preview{display:flex!important;flex-direction:column;gap:4px;overflow-y:auto!important;padding:8px 10px!important}
-body.phone.creating .creation-preview .preview-heading{flex:0 0 auto}
-body.phone.creating .creation-preview .look-controls{flex:0 0 auto}
-body.phone.creating .creation-preview .form-row{flex:0 0 auto;margin:0!important}
-body.phone.creating .creation-preview .preview-detail-scroll{flex:1 0 auto!important;min-height:96px!important;max-height:none!important;height:auto!important;overflow:visible!important}
-body.phone.creating .creation-preview .preview-lore{max-height:none!important;overflow:visible!important}
-
-/* khung nhiệm vụ + tìm quái: nhỏ, nằm dưới bản đồ nhỏ, thu gọn được */
-body.phone:not(.title-mode) #game-ui>main>aside{display:block!important;position:fixed!important;right:calc(10px + var(--safe-r))!important;left:auto!important;top:136px!important;bottom:auto!important;width:188px!important;max-height:calc(100dvh - 136px - 74px);overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:30;pointer-events:none}
-body.phone:not(.title-mode) #game-ui>main>aside>*{pointer-events:auto}
-body.phone:not(.title-mode) #game-ui>main>aside section{margin:0 0 5px!important;padding:6px 8px!important;border-radius:4px;background:#161020f2!important}
-body.phone:not(.title-mode) #game-ui>main>aside section small{font-size:9px!important;letter-spacing:.04em}
-body.phone:not(.title-mode) #objective{font-size:12px!important;line-height:1.4!important;margin:3px 0!important}
-body.phone:not(.title-mode) #objective .tk-sub{font-size:11.5px!important}
-body.phone:not(.title-mode) #objective .tk-step{display:none!important}
-body.phone:not(.title-mode) #game-ui>main>aside button{font-size:11px!important;min-height:30px!important;padding:3px 8px!important}
-body.phone:not(.title-mode) #game-ui>main>aside .quest-tools{display:flex;gap:4px;flex-wrap:wrap}
-body.phone:not(.title-mode) #game-ui>main>aside .route-status{font-size:10.5px!important;margin:3px 0 0!important}
-#phone-dock-toggle{display:none}
-body.phone:not(.title-mode) #phone-dock-toggle{display:flex!important;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:0 0 5px;padding:4px 10px!important;min-height:30px;border:1px solid #9b784b;border-radius:15px;background:#2a1f3cf2;color:#f0dfb4;font:700 12px/1.2 var(--vtn-ui,sans-serif)!important}
-body.phone:not(.title-mode) #phone-dock-toggle i{font-style:normal;font-size:12px}
-body.phone.dock-collapsed:not(.title-mode) #game-ui>main>aside>section{display:none!important}
-body.phone.dock-collapsed:not(.title-mode) #game-ui>main>aside{width:150px!important}
-/* khi một bảng đang mở, khung nhỏ nằm dưới bảng */
-body.phone:has(#overlay.open) #game-ui>main>aside,body.phone:has(#story-overlay.is-active) #game-ui>main>aside{display:none!important}
-
-body.phone:not(.title-mode) #hunt-card .hunt-chips{display:none!important}
-body.phone:not(.title-mode) #hunt-card .hunt-head{width:100%;display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:26px!important;padding:2px 4px!important}
-body.phone:not(.title-mode) #hunt-card .hunt-head small{font-size:10px!important;white-space:normal;text-align:left}
-body.phone:not(.title-mode) #hunt-card .hunt-head span{font-size:10px;white-space:nowrap}
-body.phone:not(.title-mode) #hunt-card .hunt-list{max-height:92px;overflow-y:auto;-webkit-overflow-scrolling:touch}
-body.phone:not(.title-mode) #hunt-card .hunt-foot{display:block}
-body.phone:not(.title-mode) #hunt-card .hunt-foot small{display:block;font-size:10px!important;margin:2px 0}
-body.phone:not(.title-mode) #hunt-card .hunt-toggle{width:100%;min-height:32px!important;font-size:12px!important}
-body.phone:not(.title-mode) #game-ui>main>aside .quest-tools [data-act="journal"]{display:none}
-body.phone:not(.title-mode) #game-ui>main>aside .quest-tools [data-act="quest-route"]{width:100%}
-
-body.phone:not(.title-mode) #game-ui>main>aside section:not(#hunt-card)>small{display:none!important}
-body.phone:not(.title-mode) #hunt-card .hunt-foot small{display:none!important}
-body.phone:not(.title-mode) #hunt-card.has-target .hunt-foot small{display:block!important}
-body.phone:not(.title-mode) #objective .tk-kind{display:none!important}
-body.phone:not(.title-mode) #hint{max-width:min(40vw,360px)!important}
-
-/* ===== Vòng 8: cuộn cả trang, chữ chính nhỏ hơn 2 cỡ, thanh hành động chiến đấu ~1/3 màn hình ===== */
-/* --- tạo nhân vật: cả trang cuộn; chỉ danh sách thật dài (chủng tộc, lớp) cuộn riêng --- */
-body.phone.creating #content{overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;padding:6px 12px 0!important;display:block!important}
-body.phone.creating .creation-shell{display:block!important;height:auto!important;min-height:0;position:relative}
-body.phone.creating .creation-stepper{margin:0 0 6px!important}
-body.phone.creating .creation-layout,body.phone.creating .creation-layout.has-stats{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(280px,1fr)!important;gap:10px;height:auto!important;max-height:none!important;overflow:visible!important;flex:none!important;align-items:start}
-body.phone.creating .creation-picker,body.phone.creating .creation-layout.has-stats .creation-picker{height:auto!important;max-height:none!important;overflow:visible!important}
-body.phone.creating .creation-picker .choice-grid.race-grid{max-height:min(250px,58dvh)!important;overflow-y:auto!important}
-body.phone.creating .creation-picker .choice-grid.class-grid,body.phone.creating .creation-picker .choice-grid.starter-grid{max-height:none!important;overflow:visible!important}
-body.phone.creating .creation-picker.creation-confirm{overflow:visible!important}
-body.phone.creating .creation-layout .creation-preview,body.phone.creating .creation-layout .creation-stats{height:auto!important;max-height:none!important;overflow:visible!important;position:sticky;top:4px;align-self:start}
-body.phone.creating .creation-preview{display:flex!important;flex-direction:column;padding:8px 10px!important}
-body.phone.creating .creation-preview .preview-art{height:190px!important;min-height:190px!important;max-height:190px!important;overflow:hidden!important;flex:none!important;position:relative;margin:2px 0 6px}
-body.phone.creating .creation-preview .preview-detail-scroll{flex:1 0 auto!important;min-height:96px!important;max-height:none!important;height:auto!important;overflow:visible!important}
-body.phone.creating .creation-preview .preview-lore{max-height:none!important;overflow:visible!important}
-
-/* khung nhiệm vụ + tìm quái: nhỏ, nằm dưới bản đồ nhỏ, thu gọn được */
-body.phone:not(.title-mode) #game-ui>main>aside{display:block!important;position:fixed!important;right:calc(10px + var(--safe-r))!important;left:auto!important;top:136px!important;bottom:auto!important;width:188px!important;max-height:calc(100dvh - 136px - 74px);overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:30;pointer-events:none}
-body.phone:not(.title-mode) #game-ui>main>aside>*{pointer-events:auto}
-body.phone:not(.title-mode) #game-ui>main>aside section{margin:0 0 5px!important;padding:6px 8px!important;border-radius:4px;background:#161020f2!important}
-body.phone:not(.title-mode) #game-ui>main>aside section small{font-size:9px!important;letter-spacing:.04em}
-body.phone:not(.title-mode) #objective{font-size:12px!important;line-height:1.4!important;margin:3px 0!important}
-body.phone:not(.title-mode) #objective .tk-sub{font-size:11.5px!important}
-body.phone:not(.title-mode) #objective .tk-step{display:none!important}
-body.phone:not(.title-mode) #game-ui>main>aside button{font-size:11px!important;min-height:30px!important;padding:3px 8px!important}
-body.phone:not(.title-mode) #game-ui>main>aside .quest-tools{display:flex;gap:4px;flex-wrap:wrap}
-body.phone:not(.title-mode) #game-ui>main>aside .route-status{font-size:10.5px!important;margin:3px 0 0!important}
-#phone-dock-toggle{display:none}
-body.phone:not(.title-mode) #phone-dock-toggle{display:flex!important;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:0 0 5px;padding:4px 10px!important;min-height:30px;border:1px solid #9b784b;border-radius:15px;background:#2a1f3cf2;color:#f0dfb4;font:700 12px/1.2 var(--vtn-ui,sans-serif)!important}
-body.phone:not(.title-mode) #phone-dock-toggle i{font-style:normal;font-size:12px}
-body.phone.dock-collapsed:not(.title-mode) #game-ui>main>aside>section{display:none!important}
-body.phone.dock-collapsed:not(.title-mode) #game-ui>main>aside{width:150px!important}
-/* khi một bảng đang mở, khung nhỏ nằm dưới bảng */
-body.phone:has(#overlay.open) #game-ui>main>aside,body.phone:has(#story-overlay.is-active) #game-ui>main>aside{display:none!important}
-
-body.phone:not(.title-mode) #hunt-card .hunt-chips{display:none!important}
-body.phone:not(.title-mode) #hunt-card .hunt-head{width:100%;display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:26px!important;padding:2px 4px!important}
-body.phone:not(.title-mode) #hunt-card .hunt-head small{font-size:10px!important;white-space:normal;text-align:left}
-body.phone:not(.title-mode) #hunt-card .hunt-head span{font-size:10px;white-space:nowrap}
-body.phone:not(.title-mode) #hunt-card .hunt-list{max-height:92px;overflow-y:auto;-webkit-overflow-scrolling:touch}
-body.phone:not(.title-mode) #hunt-card .hunt-foot{display:block}
-body.phone:not(.title-mode) #hunt-card .hunt-foot small{display:block;font-size:10px!important;margin:2px 0}
-body.phone:not(.title-mode) #hunt-card .hunt-toggle{width:100%;min-height:32px!important;font-size:12px!important}
-body.phone:not(.title-mode) #game-ui>main>aside .quest-tools [data-act="journal"]{display:none}
-body.phone:not(.title-mode) #game-ui>main>aside .quest-tools [data-act="quest-route"]{width:100%}
-
-body.phone:not(.title-mode) #game-ui>main>aside section:not(#hunt-card)>small{display:none!important}
-body.phone:not(.title-mode) #hunt-card .hunt-foot small{display:none!important}
-body.phone:not(.title-mode) #hunt-card.has-target .hunt-foot small{display:block!important}
-body.phone:not(.title-mode) #objective .tk-kind{display:none!important}
-body.phone:not(.title-mode) #hint{max-width:min(40vw,360px)!important}
-
-/* ===== Vòng 8: cuộn cả trang, chữ chính nhỏ hơn 2 cỡ, thanh hành động chiến đấu ~1/3 màn hình ===== */
-/* --- tạo nhân vật: cả trang cuộn; chỉ danh sách thật dài (chủng tộc, lớp) cuộn riêng --- */
-body.phone.creating #content{overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;padding:6px 12px 0!important;display:block!important}
-body.phone.creating .creation-shell{display:block!important;height:auto!important;min-height:0;position:relative}
-body.phone.creating .creation-stepper{margin:0 0 6px!important}
-body.phone.creating .creation-layout,body.phone.creating .creation-layout.has-stats{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(280px,1fr)!important;gap:10px;height:auto!important;max-height:none!important;overflow:visible!important;flex:none!important;align-items:start}
-body.phone.creating .creation-picker,body.phone.creating .creation-layout.has-stats .creation-picker{height:auto!important;max-height:none!important;overflow:visible!important}
-body.phone.creating .creation-picker .choice-grid.race-grid{max-height:min(250px,58dvh)!important;overflow-y:auto!important}
-body.phone.creating .creation-picker .choice-grid.class-grid,body.phone.creating .creation-picker .choice-grid.starter-grid{max-height:none!important;overflow:visible!important}
-body.phone.creating .creation-picker.creation-confirm{overflow:visible!important}
-body.phone.creating .creation-layout .creation-preview,body.phone.creating .creation-layout .creation-stats{height:auto!important;max-height:none!important;overflow:visible!important;position:sticky;top:4px;align-self:start}
-body.phone.creating .creation-preview{display:flex!important;flex-direction:column;padding:8px 10px!important}
-body.phone.creating .creation-preview .preview-detail-scroll,body.phone.creating .creation-preview .preview-lore{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
-body.phone.creating .creation-preview .form-row{margin:4px 0!important}
-/* thanh Quay lại / Tiếp tục luôn nằm cuối màn hình khi cuộn */
-body.phone.creating .creation-shell>:last-child{position:sticky;bottom:0;z-index:6;background:#120e1cf5;padding:6px 0 calc(6px + var(--safe-b));margin-top:8px;border-top:1px solid #3a2f4d}
-body.phone.creating .creation-step{min-height:36px!important}
-body.phone.creating h1,body.phone.creating .creation-intro h1{font-size:18px!important}
-body.phone.creating .creation-picker-head h2,body.phone.creating .creation-picker h2{font-size:17px!important}
-body.phone.creating .choice-card{font-size:13px}
-body.phone.creating .choice-card strong,body.phone.creating .choice-card h3{font-size:15px!important}
-
-/* --- chiến đấu: thanh hành động ~1/3 màn hình, chữ nhỏ --- */
-body.phone[data-screen='battle'] .battle-bottom{height:40dvh!important;min-height:150px!important;max-height:none!important;grid-template-columns:minmax(150px,.7fr) minmax(0,1.9fr) minmax(110px,.55fr)!important;gap:5px!important}
-body.phone[data-screen='battle'] .battle-stage-wrap{min-height:0!important}
-body.phone[data-screen='battle'] .battle-panel-head{min-height:24px!important;padding:0 0 2px!important}
-body.phone[data-screen='battle'] .battle-panel-head small{font-size:8px!important}
-body.phone[data-screen='battle'] .battle-panel-head strong,body.phone[data-screen='battle'] .battle-panel-head h3{font-size:12px!important}
-body.phone[data-screen='battle'] .battle-command-button{min-height:0!important;font-size:10px!important}
-body.phone[data-screen='battle'] .battle-command-button img,body.phone[data-screen='battle'] .battle-command-button svg{width:24px!important;height:24px!important}
-body.phone[data-screen='battle'] .battle-main-actions button,body.phone[data-screen='battle'] .battle-command-row button{min-height:44px!important;font-size:10.5px!important;padding:2px 4px!important}
-body.phone[data-screen='battle'] .battle-party-card{min-height:0!important;padding:3px 5px!important}
-body.phone[data-screen='battle'] .battle-party-name,body.phone[data-screen='battle'] .battle-party-name strong{font-size:10.5px!important}
-body.phone[data-screen='battle'] .battle-meter-label{font-size:8.5px!important}
-body.phone[data-screen='battle'] .battle-party-portrait{width:34px!important;max-height:38px!important;min-height:0!important}
-body.phone[data-screen='battle'] .battle-log-panel{font-size:9.5px!important;line-height:1.35!important;padding:4px 6px!important}
-body.phone[data-screen='battle'] .battle-topbar{min-height:30px!important;padding:2px 4px!important}
-body.phone[data-screen='battle'] .battle-topbar button,body.phone[data-screen='battle'] .battle-round-plate{min-height:28px!important;font-size:10.5px!important;padding:2px 8px!important}
-/* thẻ chiêu thức gọn: ảnh + tên + hệ + MP trên hai dòng, bỏ mô tả phụ và dòng hiệu quả (xem ở nút ⓘ) */
-body.phone[data-screen='battle'] .battle-skill,body.phone[data-screen='battle'] .battle-skill-card{padding:4px 6px 4px 38px!important;min-height:0!important;font-size:10px!important;line-height:1.25!important}
-body.phone[data-screen='battle'] .battle-skill>small,body.phone[data-screen='battle'] .battle-skill .battle-effectiveness{display:none!important}
-body.phone[data-screen='battle'] .battle-skill strong{font-size:11.5px!important}
-body.phone[data-screen='battle'] .battle-skill-stats{font-size:9px!important}
-body.phone[data-screen='battle'] .battle-skill-top{font-size:9px!important}
-body.phone[data-screen='battle'] .battle-skill .vtn-tag{font-size:9px!important;padding:0 4px!important;min-height:0!important}
-body.phone[data-screen='battle'] .battle-skill>.skill-ico,body.phone[data-screen='battle'] .battle-skill-wrap>.battle-skill>.skill-ico{left:5px!important;top:5px!important;width:26px!important;height:26px!important}
-body.phone[data-screen='battle'] .battle-skill-info-button{width:26px!important;height:26px!important;top:3px!important;right:3px!important;font-size:12px!important}
-body.phone[data-screen='battle'] .battle-skill-wrap{height:auto!important}
-
-/* bảng chọn chiêu gọn: hàng đầu = tiêu đề + Quay lại; mục tiêu thu thành một hàng mỏng; thẻ chiêu dàn ngang, nhỏ */
-body.phone[data-screen='battle'] .battle-console{display:flex!important;flex-direction:column;gap:3px;padding:4px 6px!important;overflow:hidden!important}
-body.phone[data-screen='battle'] .battle-panel-head{flex:0 0 auto;min-height:24px!important;display:flex;align-items:center;justify-content:space-between}
-body.phone[data-screen='battle'] .battle-panel-head>div{display:flex;align-items:baseline;gap:6px}
-body.phone[data-screen='battle'] .battle-panel-head small{display:none!important}
-body.phone[data-screen='battle'] .battle-back-button{min-height:26px!important;height:26px!important;padding:0 10px!important;font-size:10.5px!important}
-body.phone[data-screen='battle'] .battle-target{flex:0 0 auto;min-height:0!important;padding:0!important;margin:0!important}
-body.phone[data-screen='battle'] .battle-target button{min-height:24px!important;height:24px!important;padding:0 8px!important;font-size:10px!important}
-body.phone[data-screen='battle'] .battle-skill-grid{flex:1 1 auto;min-height:0;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;align-items:stretch}
-body.phone[data-screen='battle'] .battle-skill-wrap{height:100%!important;min-height:0}
-body.phone[data-screen='battle'] .battle-skill,body.phone[data-screen='battle'] .battle-skill-card{height:100%!important;min-height:0!important;overflow:hidden}
-
-body.phone[data-screen='battle'] .battle-target{display:none!important}
-body.phone[data-screen='battle'] .battle-skill-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}
-body.phone[data-screen='battle'] .battle-skill-card .battle-skill-top b{font-size:9px!important}
-body.phone[data-screen='battle'] .battle-skill-top{display:flex;gap:3px;align-items:center;flex-wrap:nowrap}
-body.phone[data-screen='battle'] .battle-skill .type-tag span{display:none}
-body.phone[data-screen='battle'] .battle-skill strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-@media (max-height:420px){
- body.phone[data-screen='battle'] .battle-bottom{height:44dvh!important}
- body.phone[data-screen='battle'] .battle-skill-stats{display:none!important}
- body.phone[data-screen='battle'] .battle-skill-wrap .battle-skill{padding-top:30px!important}
+/* ---------- shared world shell ---------- */
+body.phone:not(.title-mode) #game-ui > header {
+  position: relative; z-index: 8; flex: 0 0 calc(var(--u) * 48px); height: calc(var(--u) * 48px); min-height: calc(var(--u) * 48px);
+  padding: var(--safe-t) calc(var(--u) * 12px + var(--safe-r)) 0 calc(var(--u) * 12px + var(--safe-l));
+  gap: var(--phone-gap-2); overflow: hidden;
 }
+body.phone:not(.title-mode) #game-ui > header .brand { flex: 0 1 auto; min-width: 0; overflow: visible; text-overflow: clip; white-space: nowrap; font-size: max(13px, calc(var(--u) * 14px)); letter-spacing: 0; }
+body.phone:not(.title-mode) #game-ui > header .brand small, body.phone:not(.title-mode) #identity { display: none; }
+body.phone:not(.title-mode) .admin-chip { display: none !important; }
+body.phone:not(.title-mode) #candles { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: max(11px, calc(var(--u) * 11px)); }
+body.phone:not(.title-mode) #game-ui > main { position: relative; flex: 1 1 auto; min-height: 0; }
+body.phone:not(.title-mode) #viewport { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+body.phone:not(.title-mode) #world { display: block; width: 100%; height: 100%; object-fit: contain; touch-action: none; }
+body.phone:not(.title-mode) #nav { z-index: 12; }
+body.phone:not(.title-mode) #nav button { min-height: var(--phone-hit); font-size: max(15px, calc(var(--u) * 15px)); }
+body.phone:not(.title-mode) #nav button img { width: calc(var(--u) * 24px); height: calc(var(--u) * 24px); object-fit: contain; image-rendering: pixelated; }
+body.phone:not(.title-mode) #nav .nav-label { font-size: max(13px, calc(var(--u) * 13px)); }
+body.phone:not(.title-mode) #nav kbd { display: none; }
+body.phone:not(.title-mode) #game-ui > #location { z-index: 5; pointer-events: none; min-width: 0; padding: var(--phone-gap-1) var(--phone-gap-2); background: linear-gradient(90deg, #15101ee8, transparent); }
+body.phone:not(.title-mode) #location small, body.phone:not(.title-mode) #location p, body.phone:not(.title-mode) #time-info { display: none; }
+body.phone:not(.title-mode) #location h1 { min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: max(15px, calc(var(--u) * 17px)); line-height: 1.2; }
+body.phone:not(.title-mode) #game-ui > main > aside { z-index: 10; pointer-events: none; }
+body.phone:not(.title-mode) #game-ui > main > aside > * { pointer-events: auto; }
+body.phone:not(.title-mode) #game-ui > main > aside section { margin: 0 0 var(--phone-gap-1); padding: var(--phone-gap-2); background: #161020ee; }
+body.phone:not(.title-mode) #game-ui > main > aside section small { display: block; letter-spacing: .04em; }
+body.phone:not(.title-mode) #objective { margin: var(--phone-gap-1) 0; font-size: max(13px, calc(var(--u) * 13px)); line-height: 1.35; }
+body.phone:not(.title-mode) #game-ui > main > aside button { min-height: var(--phone-hit); padding: var(--phone-gap-1) var(--phone-gap-2); font-size: max(13px, calc(var(--u) * 13px)); }
+body.phone:not(.title-mode) #hero-hud, body.phone:not(.title-mode) #party-hud { font-size: max(13px, calc(var(--u) * 13px)); }
+body.phone:not(.title-mode) #hero-hud strong { font-size: max(15px, calc(var(--u) * 18px)); }
+body.phone:not(.title-mode) #hunt-card button { min-width: var(--phone-hit); min-height: var(--phone-hit) !important; font-size: max(11px, calc(var(--u) * 11px)); }
+body.phone:not(.title-mode) #hunt-card .hunt-head { min-height: var(--phone-hit) !important; }
+body.phone:not(.title-mode) #hunt-card .hunt-head small,
+body.phone:not(.title-mode) #hunt-card .hunt-head span,
+body.phone:not(.title-mode) #hunt-card .hunt-chip small,
+body.phone:not(.title-mode) #hunt-card .hunt-row small,
+body.phone:not(.title-mode) #hunt-card .hunt-foot small { font-size: max(11px, calc(var(--u) * 11px)); }
+body.phone:not(.title-mode) .world-minimap { width: calc(var(--u) * 62px); height: calc(var(--u) * 62px); border-width: 2px; }
+body.phone:not(.title-mode) .world-minimap span { font-size: max(11px, calc(var(--u) * 11px)); bottom: calc(var(--u) * 3px); }
+body.phone:not(.title-mode) #hint { max-width: min(68vw, calc(var(--u) * 330px)); bottom: calc(var(--u) * 8px + var(--safe-b)); font-size: max(11px, calc(var(--u) * 11px)); padding: var(--phone-gap-1) var(--phone-gap-2); }
+body.phone:not(.title-mode) #toast,
+body.phone:not(.title-mode) #view-range-hint {
+  position: fixed; z-index: 40; left: 50%; right: auto; top: auto;
+  transform: translateX(-50%);
+  width: max-content; max-width: min(86vw, calc(var(--u) * 340px));
+  box-sizing: border-box; margin: 0;
+  padding: var(--phone-gap-2) var(--phone-gap-3);
+  font-size: max(13px, calc(var(--u) * 13px)); line-height: 1.3;
+  text-align: center; overflow-wrap: anywhere;
+  pointer-events: none;
+}
+body.phone:not(.title-mode) #toast { display: none; }
+body.phone:not(.title-mode) #coach .coach-card { max-width: min(86vw, calc(var(--u) * 340px)); font-size: max(13px, calc(var(--u) * 13px)); }
+body.phone:not(.title-mode) #game-ui > main > aside .feed-section { display: none; }
+
+/* Portrait: map first, compact team HUD, bottom five-tab navigation. */
+body.phone.phone-portrait:not(.title-mode) #game-ui > #location { top: calc(var(--u) * 8px); left: calc(var(--u) * 74px + var(--safe-l)); right: calc(var(--u) * 12px + var(--safe-r)); }
+body.phone.phone-portrait:not(.title-mode) #game-ui > main > aside { left: calc(var(--u) * 8px + var(--safe-l)); right: calc(var(--u) * 8px + var(--safe-r)); bottom: calc(var(--u) * 68px + var(--safe-b)); top: auto; width: auto; max-height: 15vh; overflow: hidden; }
+body.phone.phone-portrait:not(.title-mode) #game-ui > main > aside section { display: none; }
+body.phone.phone-portrait:not(.title-mode) #game-ui > main > aside #hero-hud,
+body.phone.phone-portrait:not(.title-mode) #game-ui > main > aside #party-hud { display: block; width: 100%; max-height: calc(var(--u) * 48px); overflow: hidden; }
+body.phone.phone-portrait:not(.title-mode) #game-ui > main > aside #party-hud {
+  position: static;
+  inset: auto;
+  box-sizing: border-box;
+  height: calc(var(--u) * 48px);
+  margin: 0;
+  padding: calc(var(--u) * 4px) calc(var(--u) * 8px);
+  white-space: nowrap;
+}
+body.phone.phone-portrait:not(.title-mode) #game-ui > main > aside #party-hud p {
+  margin: calc(var(--u) * 2px) 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+}
+body.phone.phone-portrait:not(.title-mode) #game-ui > main > aside #party-hud .meter { display: none; }
+body.phone.phone-portrait:not(.title-mode) #game-ui > main > aside #party-hud > * { max-width: 100%; }
+body.phone.phone-portrait:not(.title-mode) #game-ui > main > aside #party-hud img { max-width: calc(var(--u) * 32px); max-height: calc(var(--u) * 32px); object-fit: contain; }
+body.phone.phone-portrait:not(.title-mode) #game-ui > main > aside #hero-hud { display: none; }
+body.phone.phone-portrait:not(.title-mode) #game-ui.phone-dock-open > main > aside section { display: block; }
+body.phone.phone-portrait:not(.title-mode) #game-ui > main > aside #phone-dock-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+body.phone.phone-portrait:not(.title-mode) #game-ui > main > aside #phone-dock-toggle + section { display: none; }
+body.phone.phone-portrait:not(.title-mode) #game-ui > main > aside #phone-dock-toggle { min-height: var(--phone-hit); }
+body.phone.phone-portrait:not(.title-mode) #nav { position: fixed; left: var(--safe-l); right: var(--safe-r); bottom: var(--safe-b); width: auto; height: calc(var(--u) * 56px); min-height: calc(var(--u) * 52px); padding: calc(var(--u) * 2px) var(--phone-gap-1); display: flex; flex-direction: row; flex-wrap: nowrap; gap: calc(var(--u) * 2px); background: #130f1df2; border: 1px solid #8d714b; overflow: visible; }
+body.phone.phone-portrait:not(.title-mode) #nav > button,
+body.phone.phone-portrait:not(.title-mode) #nav > .nav-more { flex: 1 1 0; width: auto; min-width: 0; max-width: none; height: 100%; min-height: 0; flex-direction: column; justify-content: center; align-items: center; gap: calc(var(--u) * 1px); padding: calc(var(--u) * 2px) 0; overflow: visible; }
+body.phone.phone-portrait:not(.title-mode) #nav > button img,
+body.phone.phone-portrait:not(.title-mode) #nav > .nav-more .nav-more-icon { width: calc(var(--u) * 20px); height: calc(var(--u) * 20px); flex: 0 0 auto; }
+body.phone.phone-portrait:not(.title-mode) #nav > button .nav-label,
+body.phone.phone-portrait:not(.title-mode) #nav > .nav-more .nav-label { position: static; display: block; min-width: 0; max-width: 100%; overflow: visible; text-overflow: clip; white-space: nowrap; opacity: 1; visibility: visible; padding: 0; background: none; border: 0; box-shadow: none; font-size: max(11px, calc(var(--u) * 11px)); line-height: 1.05; letter-spacing: 0; }
+body.phone.phone-portrait:not(.title-mode) #nav > .nav-more .nav-caret { display: none; }
+body.phone.phone-portrait:not(.title-mode) #toast,
+body.phone.phone-portrait:not(.title-mode) #view-range-hint { bottom: calc(var(--u) * 64px + var(--safe-b)); }
+body.phone.phone-portrait:not(.title-mode) #hint { bottom: calc(var(--u) * 108px + var(--safe-b)); max-width: min(70vw, calc(var(--u) * 280px)); }
+body.phone.phone-portrait:not(.title-mode) #nav .nav-extra { position: fixed; left: calc(var(--u) * 8px + var(--safe-l)); right: calc(var(--u) * 8px + var(--safe-r)); bottom: calc(var(--u) * 68px + var(--safe-b)); max-height: min(60vh, calc(var(--u) * 330px)); overflow-y: auto; display: none !important; flex-direction: row; flex-wrap: wrap; gap: var(--phone-gap-2); padding: var(--phone-gap-2); background: #130f1dfa; border: 1px solid #8d714b; }
+body.phone.phone-portrait:not(.title-mode) #nav.is-open .nav-extra { display: flex !important; }
+body.phone.phone-portrait:not(.title-mode) #nav .nav-extra button { flex: 1 1 calc(50% - var(--phone-gap-2)); min-width: calc(var(--u) * 140px); width: auto; max-width: none; justify-content: flex-start; padding: var(--phone-gap-1) var(--phone-gap-2); }
+body.phone.phone-portrait:not(.title-mode) #nav .nav-extra .nav-label { position: static; display: inline; font-size: max(15px, calc(var(--u) * 15px)); }
+body.phone.phone-portrait:not(.title-mode) .world-minimap { top: calc(var(--u) * 10px); right: calc(var(--u) * 10px + var(--safe-r)); }
+body.phone.phone-portrait:not(.title-mode) #game-ui > main > aside #objective { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Landscape: full map, left icon rail, right collapsed objective. */
+body.phone.phone-landscape:not(.title-mode) #game-ui > #location { top: calc(var(--u) * 8px); left: calc(var(--u) * 62px + var(--safe-l)); right: calc(var(--u) * 90px + var(--safe-r)); }
+body.phone.phone-landscape:not(.title-mode) #nav { position: fixed; top: calc(var(--u) * 56px + var(--safe-t)); bottom: auto; left: calc(var(--u) * 6px + var(--safe-l)); width: var(--phone-hit); height: auto; display: flex; flex-direction: column; justify-content: flex-start; gap: var(--phone-gap-2); overflow: visible; }
+body.phone.phone-landscape:not(.title-mode) #nav > button,
+body.phone.phone-landscape:not(.title-mode) #nav > .nav-more { flex: 0 0 var(--phone-hit); width: var(--phone-hit); min-width: var(--phone-hit); height: var(--phone-hit); min-height: var(--phone-hit); padding: calc(var(--u) * 2px); justify-content: center; align-items: center; }
+body.phone.phone-landscape:not(.title-mode) #nav > button .nav-label,
+body.phone.phone-landscape:not(.title-mode) #nav > .nav-more .nav-label,
+body.phone.phone-landscape:not(.title-mode) #nav > .nav-more .nav-caret { display: none; }
+body.phone.phone-landscape:not(.title-mode) #toast,
+body.phone.phone-landscape:not(.title-mode) #view-range-hint { left: auto; right: calc(var(--u) * 12px + var(--safe-r)); bottom: calc(var(--u) * 86px + var(--safe-b)); transform: none; max-width: min(42vw, calc(var(--u) * 240px)); }
+body.phone.phone-landscape:not(.title-mode) #nav .nav-extra { position: fixed; left: calc(var(--u) * 60px + var(--safe-l)); top: calc(var(--u) * 58px + var(--safe-t)); width: min(62vw, calc(var(--u) * 300px)); max-height: calc(100% - var(--u) * 72px); overflow-y: auto; display: none !important; flex-direction: column; gap: var(--phone-gap-1); padding: var(--phone-gap-2); background: #130f1dfa; border: 1px solid #8d714b; }
+body.phone.phone-landscape:not(.title-mode) #nav.is-open .nav-extra { display: flex !important; }
+body.phone.phone-landscape:not(.title-mode) #nav .nav-extra button { width: 100%; justify-content: flex-start; padding: var(--phone-gap-1) var(--phone-gap-2); }
+body.phone.phone-landscape:not(.title-mode) #nav .nav-extra .nav-label { position: static; display: inline; font-size: max(15px, calc(var(--u) * 15px)); }
+body.phone.phone-landscape:not(.title-mode) #game-ui > main > aside { top: calc(var(--u) * 56px + var(--safe-t)); right: calc(var(--u) * 8px + var(--safe-r)); bottom: auto; left: auto; width: min(34vw, calc(var(--u) * 220px)); max-height: none; overflow: visible; }
+body.phone.phone-landscape:not(.title-mode) #game-ui > main > aside #hero-hud,
+body.phone.phone-landscape:not(.title-mode) #game-ui > main > aside #party-hud { display: none; }
+body.phone.phone-landscape:not(.title-mode) #game-ui > main > aside section { padding: var(--phone-gap-1) var(--phone-gap-2); }
+body.phone.phone-landscape:not(.title-mode) #game-ui > main > aside section:not(:has(#objective)) { display: none; }
+body.phone.phone-landscape:not(.title-mode) #game-ui > main > aside #objective { display: none; margin: 0; }
+body.phone.phone-landscape:not(.title-mode) #game-ui > main > aside #phone-dock-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: var(--phone-hit); }
+body.phone.phone-landscape:not(.title-mode) #game-ui.phone-dock-open > main > aside #objective { display: block; }
+body.phone.phone-landscape:not(.title-mode) .world-minimap { top: calc(var(--u) * 10px); right: calc(var(--u) * 10px + var(--safe-r)); }
+
+/* Thumb controls. */
+body.phone #phone-pad { position: fixed; z-index: 20; display: none; align-items: flex-end; gap: var(--phone-gap-2); pointer-events: none; }
+body.phone #phone-pad.on { display: flex; }
+body.phone #phone-pad button { pointer-events: auto; min-width: var(--phone-hit); min-height: var(--phone-hit); padding: var(--phone-gap-1) var(--phone-gap-2); color: #f6e8c8; background: #2c2140ee; border: 2px solid #b8924f; box-shadow: 0 3px 10px #000a; touch-action: manipulation; }
+body.phone #phone-pad .pp-zoom { display: flex; gap: var(--phone-gap-2); }
+body.phone #phone-pad .pp-zoom button { width: var(--phone-hit); height: var(--phone-hit); padding: 0; border-radius: 50%; font-size: max(24px, calc(var(--u) * 28px)); }
+body.phone #phone-pad #pp-act { min-width: calc(var(--u) * 145px); max-width: calc(var(--u) * 230px); height: calc(var(--u) * 58px); border-radius: calc(var(--u) * 29px); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+body.phone #phone-pad #pp-act[hidden] { display: none; }
+body.phone #phone-pad #pp-act b { font-size: max(15px, calc(var(--u) * 16px)); }
+body.phone #phone-pad #pp-act small { max-width: calc(var(--u) * 190px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: max(11px, calc(var(--u) * 11px)); }
+body.phone.phone-portrait #phone-pad { right: calc(var(--u) * 12px + var(--safe-r)); bottom: calc(var(--u) * 72px + var(--safe-b)); flex-direction: row-reverse; }
+body.phone.phone-landscape #phone-pad { right: calc(var(--u) * 14px + var(--safe-r)); bottom: calc(var(--u) * 14px + var(--safe-b)); flex-direction: row-reverse; }
+
+/* Panels opened from the world remain a readable, edge-to-edge sheet. */
+body.phone:not(.title-mode):not([data-screen="battle"]) #overlay { padding: 0; align-items: stretch; }
+body.phone:not(.title-mode):not([data-screen="battle"]) #overlay .modal { width: var(--vw100); height: var(--vh100); max-width: none; max-height: none; margin: 0; border-radius: 0; display: flex; flex-direction: column; padding-left: var(--safe-l); padding-right: var(--safe-r); }
+body.phone:not(.title-mode):not([data-screen="battle"]) #overlay .modal-head { flex: 0 0 auto; min-height: calc(var(--u) * 52px); padding: var(--phone-gap-2); gap: var(--phone-gap-2); }
+body.phone:not(.title-mode):not([data-screen="battle"]) #overlay .modal-head small { display: none; }
+body.phone:not(.title-mode):not([data-screen="battle"]) #overlay .modal-head h2 { font-size: max(19px, calc(var(--u) * 22px)); line-height: 1.2; }
+body.phone:not(.title-mode):not([data-screen="battle"]) #close-modal { min-width: calc(var(--u) * 76px); min-height: var(--phone-hit); font-size: max(15px, calc(var(--u) * 15px)); }
+body.phone:not(.title-mode):not([data-screen="battle"]) #content { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: var(--phone-gap-3) var(--phone-gap-4) calc(var(--phone-gap-3) + var(--safe-b)); font-size: max(13px, calc(var(--u) * 14px)); line-height: 1.55; }
+body.phone:not(.title-mode):not([data-screen="battle"]) #content p,
+body.phone:not(.title-mode):not([data-screen="battle"]) #content li,
+body.phone:not(.title-mode):not([data-screen="battle"]) #content .lore,
+body.phone:not(.title-mode):not([data-screen="battle"]) #content .card p { font-size: max(13px, calc(var(--u) * 14px)); line-height: 1.55; }
+body.phone:not(.title-mode):not([data-screen="battle"]) #content button { min-height: var(--phone-hit); font-size: max(13px, calc(var(--u) * 13px)); }
+body.phone:has(#overlay.open) #phone-pad, body.phone:has(#overlay.open) #game-ui > main > aside { visibility: hidden; }
+
+/* The phone shell does not force an orientation or show a rotate curtain. */
+body.phone #phone-rotate { display: none !important; }
+
+/* Phone nav: neutralise desktop grid/!important rules from moonlit-ui.css */
+body.phone:not(.title-mode) #nav{display:flex!important;grid-template-columns:none!important;max-height:none!important;overflow:visible!important}
+body.phone:not(.title-mode) #nav>button,body.phone:not(.title-mode) #nav>.nav-more{display:flex!important;font-size:inherit!important}
+body.phone.phone-portrait:not(.title-mode) #nav{flex-direction:row!important;height:calc(var(--u)*56px)!important;width:auto!important;align-items:stretch!important}
+body.phone.phone-portrait:not(.title-mode) #nav>button,body.phone.phone-portrait:not(.title-mode) #nav>.nav-more{padding:calc(var(--u)*2px) 0!important;min-width:0!important;width:auto!important;justify-content:center!important}
+body.phone.phone-landscape:not(.title-mode) #nav{flex-direction:column!important;width:auto!important;height:auto!important;left:calc(var(--u)*6px + var(--safe-l))!important;right:auto!important}
+body.phone.phone-landscape:not(.title-mode) #nav>button,body.phone.phone-landscape:not(.title-mode) #nav>.nav-more{padding:0!important;min-width:var(--phone-hit)!important;width:var(--phone-hit)!important;justify-content:center!important}
+body.phone:not(.title-mode) #nav .nav-extra{display:none!important}
+body.phone:not(.title-mode) #nav.is-open .nav-extra{display:flex!important}
+body.phone.phone-landscape:not(.title-mode) #nav .nav-label,body.phone.phone-landscape:not(.title-mode) #nav .nav-caret{display:none!important}
+body.phone.phone-landscape:not(.title-mode) #nav>button img,body.phone.phone-landscape:not(.title-mode) #nav>.nav-more .nav-more-icon{margin:0 auto!important}
+
+/* Title: keep the logo on one line at every phone size */
+body.phone.title-mode #title-logo{white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important}
+body.phone.phone-landscape.title-mode #title-logo{font-size:clamp(28px,calc(var(--u)*38px),64px)!important;letter-spacing:.01em!important;line-height:1.05!important}
+body.phone.phone-portrait.title-mode #title-logo{font-size:clamp(30px,calc(var(--u)*46px),64px)!important;letter-spacing:.02em!important}
+body.phone.title-mode .title-footer{flex-wrap:nowrap!important;gap:calc(var(--u)*8px)!important;font-size:max(11px,calc(var(--u)*11px))!important}
+body.phone.title-mode .title-footer span{white-space:nowrap!important}
+/* Portrait: team card keeps both lines of text above the tab bar */
+body.phone.phone-portrait:not(.title-mode) #game-ui > main > aside #party-hud{height:auto!important;max-height:calc(var(--u)*60px)!important}
+body.phone.title-mode .title-footer span:first-child{display:none!important}
+body.phone.title-mode .title-footer{justify-content:flex-end!important}

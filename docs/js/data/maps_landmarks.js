@@ -1,4 +1,4 @@
-// Hệ Thống 13 Bản Đồ & Tầng Ngục Đa Kiến Trúc — Vực Tàn Nguyệt
+// Hệ Thống 13 Bản Đồ & Tầng Ngục Đa Kiến Trúc — Tàn Nguyệt
 
 export const WORLD_MAPS = [
   {
